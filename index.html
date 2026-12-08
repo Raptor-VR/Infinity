@@ -104,6 +104,13 @@ nav button{width:42px;height:42px;border-radius:14px}
 main{margin-left:70px;padding:18px 12px 32px}
 section>h1{font-size:26px}.hero{padding:26px 20px;border-radius:26px}.hero h1{font-size:28px}
 .bento .card:nth-child(1) .big{font-size:40px}.card{padding:16px;border-radius:22px}}
+#clock.digital{font-family:ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace;letter-spacing:.06em;background:#03040c;color:var(--a3);display:inline-block;padding:4px 18px;border-radius:14px;border:1px solid var(--line)}
+#clock.neon{background:none;color:#fff;font-weight:300;text-shadow:0 0 6px var(--a3),0 0 18px var(--a1),0 0 38px var(--a1)}
+#clock.elegant{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-weight:400;background:none;color:var(--text)}
+#clock.analog{background:none;color:var(--text)}#clock.analog svg{display:block;width:130px;height:130px;margin-bottom:6px}
+[dir=rtl] nav{left:auto;right:12px}[dir=rtl] main{margin-left:0;margin-right:98px}[dir=rtl] .hero:after{right:auto;left:24px}
+@media(max-width:700px){[dir=rtl] nav{right:8px}[dir=rtl] main{margin-right:70px}}
+nav button small{max-width:50px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 </style>
 </head>
 <body>
@@ -160,19 +167,11 @@ section>h1{font-size:26px}.hero{padding:26px 20px;border-radius:26px}.hero h1{fo
 <div style="position:relative"><canvas id="mcv" style="display:block;width:100%;height:420px;border-radius:22px;border:1px solid var(--line);touch-action:none;cursor:grab"></canvas><svg id="mgz" style="position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:hidden;border-radius:22px"></svg></div>
 <p class="sub" id="minfo" style="margin:10px 0"></p>
 <div class="row" style="flex-wrap:wrap;margin-bottom:14px"><button class="btn ghost" id="min">Zoom in</button><button class="btn ghost" id="mout">Zoom out</button><button class="btn ghost" id="mundo">Undo</button><button class="btn ghost" id="mnew">Clear</button><button class="btn" id="mexp">Download .obj</button></div>
-<div class="card" id="medit" style="display:none"><h2>Color</h2>
-<div class="row" style="flex-wrap:wrap;gap:20px;margin-bottom:18px"><canvas id="mwheel" width="180" height="180" style="width:180px;height:180px;touch-action:none;cursor:crosshair"></canvas>
-<label style="min-width:180px">Brightness<br><input type="range" id="mval" min="0" max="100" style="padding:0;width:180px"></label></div><div id="mnums"></div><div class="row" style="flex-wrap:wrap"><label>Color <input type="color" id="mcol" style="width:60px;height:40px;padding:4px;vertical-align:middle"></label><button class="btn ghost" id="mdup">Duplicate</button><button class="btn ghost" id="mdel">Delete</button></div></div></section>
+<div class="card" id="medit" style="display:none"><div id="mnums"></div><div class="row" style="flex-wrap:wrap"><label>Color <input type="color" id="mcol" style="width:60px;height:40px;padding:4px;vertical-align:middle"></label><button class="btn ghost" id="mdup">Duplicate</button><button class="btn ghost" id="mdel">Delete</button></div></div></section>
 
 <section id="art"><h1>Art</h1><p class="sub">Draw anything you want. Your drawing is kept in this browser.</p>
 <div id="atools"><button class="chip on" data-tool="brush">Brush</button><button class="chip" data-tool="eraser">Eraser</button><button class="chip" data-tool="fill">Fill</button><button class="chip" data-tool="line">Line</button><button class="chip" data-tool="rect">Rectangle</button><button class="chip" data-tool="circle">Circle</button></div>
-<div class="row" style="flex-wrap:wrap;gap:22px;margin:6px 0 14px"><canvas id="awheel" width="160" height="160" style="width:160px;height:160px;touch-action:none;cursor:crosshair"></canvas>
-<div style="display:grid;gap:12px">
-<label class="row"><span style="width:80px">Brightness</span><input type="range" id="aval" min="0" max="100" value="0" style="width:160px;padding:0"></label>
-<label class="row"><span style="width:80px">Size</span><input type="range" id="asize" min="1" max="80" value="8" style="width:160px;padding:0"></label>
-<label class="row"><span style="width:80px">Opacity</span><input type="range" id="aop" min="5" max="100" value="100" style="width:160px;padding:0"></label>
-<div class="row"><span style="width:80px">Color</span><span id="anow" style="width:44px;height:28px;border-radius:8px;border:2px solid #fff8;background:#000"></span></div></div>
-<input type="hidden" id="acol" value="#000000"></div>
+<div class="row" style="flex-wrap:wrap;margin-bottom:12px;gap:18px"><label>Color <input type="color" id="acol" value="#000000" style="width:60px;height:40px;padding:4px;vertical-align:middle"></label><label>Size <input type="range" id="asize" min="1" max="80" value="8" style="width:140px;padding:0;vertical-align:middle"></label><label>Opacity <input type="range" id="aop" min="5" max="100" value="100" style="width:140px;padding:0;vertical-align:middle"></label></div>
 <canvas id="acv" width="1200" height="800" style="display:block;width:100%;max-width:900px;aspect-ratio:3/2;border-radius:18px;background:#fff;touch-action:none;cursor:crosshair"></canvas>
 <div class="row" style="flex-wrap:wrap;margin-top:12px"><button class="btn ghost" id="aundo">Undo</button><button class="btn ghost" id="aclear">Clear</button><button class="btn ghost" id="adown">Download</button><button class="btn" id="agal">Save to Gallery</button></div>
 <p class="sub" id="amsg" style="margin-top:10px"></p></section>
@@ -182,8 +181,11 @@ section>h1{font-size:26px}.hero{padding:26px 20px;border-radius:26px}.hero h1{fo
 <div id="gal"></div></section>
 
 <section id="themes"><h1>Customization</h1><p class="sub">Make it yours. Changes save automatically.</p>
+<div class="card" style="margin-bottom:14px"><h2>Language</h2><select id="lang" aria-label="Language"></select></div>
 <div class="card" style="margin-bottom:14px"><h2>Accent</h2><div id="sws" style="display:flex;flex-wrap:wrap;gap:10px"></div></div>
 <div class="card" style="margin-bottom:14px"><h2>Background</h2><span class="chip" data-bg="">Nebula</span><span class="chip" data-bg="aurora">Aurora</span><span class="chip" data-bg="flat">Solid</span></div>
+<div class="card" style="margin-bottom:14px"><h2>Clock style</h2><div id="cstyle"><button class="chip" data-cs="classic">Classic</button><button class="chip" data-cs="digital">Digital</button><button class="chip" data-cs="neon">Neon</button><button class="chip" data-cs="elegant">Elegant</button><button class="chip" data-cs="analog">Analog</button></div>
+<h2 style="margin-top:12px">Time format</h2><div id="cfmt"><button class="chip" data-h="0">12-hour</button><button class="chip" data-h="1">24-hour (military)</button></div></div>
 <div class="card"><h2>Layout</h2><span class="chip" data-lay="">Comfortable</span><span class="chip" data-lay="compact">Compact</span></div></section>
 
 </main>
@@ -197,7 +199,188 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const ld=(k,d)=>{try{const v=localStorage.getItem('inf_'+k);return v?JSON.parse(v):d}catch(e){return d}};
 const sv=(k,v)=>{try{localStorage.setItem('inf_'+k,JSON.stringify(v))}catch(e){}};
 const esc=s=>{const d=document.createElement('div');d.textContent=s;return d.innerHTML};
-const tabs=[['home','⌂','Home'],['work','✎','Notes'],['music','♫','Music'],['art','❀','Art'],['gallery','▣','Gallery'],['models','◆','Models'],['foundx','✦','Found-X'],['themes','◐','Style']];
+// Languages. Each line below is: English|es|de|fr|pt|ru|ar|zh|ja|ko
+const LANGS=[['en','English'],['es','Español'],['de','Deutsch'],['fr','Français'],['pt','Português'],['ru','Русский'],['ar','العربية'],['zh','中文'],['ja','日本語'],['ko','한국어']];
+const WORDS=`
+Home|Inicio|Start|Accueil|Início|Главная|الرئيسية|主页|ホーム|홈
+Notes|Notas|Notizen|Notes|Notas|Заметки|الملاحظات|笔记|ノート|노트
+Music|Música|Musik|Musique|Música|Музыка|الموسيقى|音乐|音楽|음악
+Art|Arte|Kunst|Dessin|Arte|Рисунок|الرسم|绘画|アート|그림
+Models|Modelos|Modelle|Modèles|Modelos|Модели|النماذج|模型|モデル|모델
+Gallery|Galería|Galerie|Galerie|Galeria|Галерея|المعرض|图库|ギャラリー|갤러리
+Style|Estilo|Stil|Style|Estilo|Стиль|المظهر|外观|スタイル|스타일
+Good morning|Buenos días|Guten Morgen|Bonjour|Bom dia|Доброе утро|صباح الخير|早上好|おはようございます|좋은 아침이에요
+Good afternoon|Buenas tardes|Guten Tag|Bon après-midi|Boa tarde|Добрый день|مساء الخير|下午好|こんにちは|좋은 오후예요
+Good evening|Buenas noches|Guten Abend|Bonsoir|Boa noite|Добрый вечер|مساء الخير|晚上好|こんばんは|좋은 저녁이에요
+Your world, your way. Everything lives here.|Tu mundo, a tu manera. Todo está aquí.|Deine Welt, auf deine Art. Alles ist hier.|Votre monde, à votre façon. Tout est ici.|Seu mundo, do seu jeito. Tudo está aqui.|Твой мир, по-твоему. Всё здесь.|عالمك على طريقتك. كل شيء هنا.|你的世界，你做主。一切尽在这里。|あなたの世界を、あなたらしく。すべてここに。|나의 세계, 나의 방식. 모든 것이 여기에.
+Time|Hora|Uhrzeit|Heure|Hora|Время|الوقت|时间|時刻|시간
+Workspace|Espacio de trabajo|Arbeitsbereich|Espace de travail|Área de trabalho|Рабочая область|مساحة العمل|工作区|ワークスペース|작업 공간
+notes saved|notas guardadas|gespeicherte Notizen|notes enregistrées|notas salvas|сохранённых заметок|ملاحظات محفوظة|条已保存笔记|件のノート|개의 저장된 노트
+Shortcuts|Accesos directos|Schnellzugriff|Raccourcis|Atalhos|Быстрый доступ|اختصارات|快捷方式|ショートカット|바로가기
+Write a note|Escribir una nota|Notiz schreiben|Écrire une note|Escrever uma nota|Написать заметку|اكتب ملاحظة|写笔记|ノートを書く|노트 쓰기
+Listen|Escuchar|Anhören|Écouter|Ouvir|Слушать|استمع|听音乐|聴く|듣기
+Account|Cuenta|Konto|Compte|Conta|Аккаунт|الحساب|账户|アカウント|계정
+Sign-in is not set up yet.|El inicio de sesión aún no está configurado.|Die Anmeldung ist noch nicht eingerichtet.|La connexion n’est pas encore configurée.|O login ainda não foi configurado.|Вход ещё не настроен.|لم يتم إعداد تسجيل الدخول بعد.|尚未设置登录。|ログインはまだ設定されていません。|로그인이 아직 설정되지 않았습니다.
+Sign in to see your notes and music on any device.|Inicia sesión para ver tus notas y música en cualquier dispositivo.|Melde dich an, um Notizen und Musik auf jedem Gerät zu sehen.|Connectez-vous pour retrouver vos notes et votre musique partout.|Entre para ver suas notas e músicas em qualquer aparelho.|Войдите, чтобы видеть заметки и музыку на любом устройстве.|سجّل الدخول لرؤية ملاحظاتك وموسيقاك على أي جهاز.|登录后可在任何设备上查看笔记和音乐。|ログインすると、どの端末でもノートと音楽を使えます。|로그인하면 어느 기기에서나 노트와 음악을 볼 수 있어요.
+Sign in|Iniciar sesión|Anmelden|Se connecter|Entrar|Войти|تسجيل الدخول|登录|ログイン|로그인
+Sign out|Cerrar sesión|Abmelden|Se déconnecter|Sair|Выйти|تسجيل الخروج|退出登录|ログアウト|로그아웃
+Signed in as|Sesión iniciada como|Angemeldet als|Connecté en tant que|Conectado como|Вы вошли как|مسجل الدخول باسم|已登录：|ログイン中：|로그인됨:
+Signing in…|Iniciando sesión…|Anmeldung läuft…|Connexion…|Entrando…|Вход…|جارٍ تسجيل الدخول…|正在登录…|ログイン中…|로그인 중…
+Signed out|Sesión cerrada|Abgemeldet|Déconnecté|Sessão encerrada|Вы вышли|تم تسجيل الخروج|已退出登录|ログアウトしました|로그아웃됨
+Syncing…|Sincronizando…|Synchronisiere…|Synchronisation…|Sincronizando…|Синхронизация…|جارٍ المزامنة…|正在同步…|同期中…|동기화 중…
+Synced|Sincronizado|Synchronisiert|Synchronisé|Sincronizado|Синхронизировано|تمت المزامنة|已同步|同期しました|동기화됨
+Could not save your latest changes, so you are still signed in. Check your connection.|No se guardaron los últimos cambios, así que sigues conectado. Revisa tu conexión.|Die letzten Änderungen wurden nicht gespeichert, du bleibst angemeldet. Prüfe die Verbindung.|Dernières modifications non enregistrées, vous restez connecté. Vérifiez la connexion.|Não foi possível salvar as últimas alterações; você continua conectado. Verifique a conexão.|Последние изменения не сохранены, вы всё ещё в аккаунте. Проверьте подключение.|تعذر حفظ آخر التغييرات، لذا ما زلت مسجلاً. تحقق من الاتصال.|无法保存最新更改，因此你仍处于登录状态。请检查网络。|最新の変更を保存できないため、ログインしたままです。接続を確認してください。|최근 변경 사항을 저장하지 못해 로그인 상태가 유지됩니다. 연결을 확인하세요.
+Email|Correo|E-Mail|E-mail|E-mail|Эл. почта|البريد الإلكتروني|邮箱|メール|이메일
+Password|Contraseña|Passwort|Mot de passe|Senha|Пароль|كلمة المرور|密码|パスワード|비밀번호
+Recent activity|Actividad reciente|Letzte Aktivität|Activité récente|Atividade recente|Недавние действия|النشاط الأخير|最近活动|最近の操作|최근 활동
+Welcome to Infinity|Te damos la bienvenida a Infinity|Willkommen bei Infinity|Bienvenue sur Infinity|Boas-vindas ao Infinity|Добро пожаловать в Infinity|مرحبًا بك في Infinity|欢迎使用 Infinity|Infinity へようこそ|Infinity에 오신 것을 환영합니다
+Saved note:|Nota guardada:|Notiz gespeichert:|Note enregistrée :|Nota salva:|Заметка сохранена:|تم حفظ الملاحظة:|已保存笔记：|ノートを保存：|노트 저장:
+Edited note:|Nota editada:|Notiz bearbeitet:|Note modifiée :|Nota editada:|Заметка изменена:|تم تعديل الملاحظة:|已编辑笔记：|ノートを編集：|노트 수정:
+Played|Reproducido:|Abgespielt:|Écouté :|Tocou:|Проиграно:|تم تشغيل:|已播放：|再生：|재생함:
+Added songs to music|Canciones añadidas|Songs hinzugefügt|Chansons ajoutées|Músicas adicionadas|Песни добавлены|تمت إضافة أغانٍ|已添加歌曲|曲を追加しました|노래를 추가함
+Added images to gallery|Imágenes añadidas|Bilder hinzugefügt|Images ajoutées|Imagens adicionadas|Изображения добавлены|تمت إضافة صور|已添加图片|画像を追加しました|이미지를 추가함
+Saved a drawing to Gallery|Dibujo guardado en la galería|Zeichnung in der Galerie gespeichert|Dessin ajouté à la galerie|Desenho salvo na galeria|Рисунок сохранён в галерею|تم حفظ رسمة في المعرض|绘画已存入图库|絵をギャラリーに保存|그림을 갤러리에 저장함
+Write, edit, tag and link your notes. Type [[Note title]] inside a note to link it to another note. Sign in on Home to sync them across devices.|Escribe, edita, etiqueta y enlaza notas. Escribe [[Título]] dentro de una nota para enlazarla con otra. Inicia sesión en Inicio para sincronizarlas.|Schreibe, bearbeite, tagge und verlinke Notizen. Mit [[Titel]] verlinkst du eine andere Notiz. Melde dich auf der Startseite an, um sie zu synchronisieren.|Écrivez, modifiez, étiquetez et reliez vos notes. Tapez [[Titre]] dans une note pour la lier à une autre. Connectez-vous sur Accueil pour les synchroniser.|Escreva, edite, marque e conecte notas. Digite [[Título]] numa nota para ligá-la a outra. Entre no Início para sincronizar.|Пишите, редактируйте, отмечайте тегами и связывайте заметки. Введите [[Название]], чтобы сослаться на другую. Войдите на главной для синхронизации.|اكتب ملاحظاتك وعدّلها وصنّفها واربطها. اكتب [[العنوان]] داخل ملاحظة لربطها بأخرى. سجّل الدخول من الرئيسية لمزامنتها.|编写、编辑、标记并链接笔记。在笔记中输入 [[标题]] 即可链接另一条笔记。在主页登录可跨设备同步。|ノートの作成・編集・タグ付け・リンクができます。[[タイトル]] と入力すると別のノートにリンクします。ホームでログインすると同期できます。|노트를 쓰고 고치고 태그와 링크를 달아 보세요. [[제목]]을 입력하면 다른 노트와 연결됩니다. 홈에서 로그인하면 동기화됩니다.
+Title|Título|Titel|Titre|Título|Название|العنوان|标题|タイトル|제목
+Write something… use [[Title]] to link notes|Escribe algo… usa [[Título]] para enlazar|Schreib etwas… [[Titel]] verlinkt Notizen|Écrivez… [[Titre]] pour lier des notes|Escreva algo… use [[Título]] para ligar notas|Напишите что-нибудь… [[Название]] — ссылка|اكتب شيئًا… استخدم [[العنوان]] للربط|写点什么… 用 [[标题]] 链接笔记|何か書く… [[タイトル]] でリンク|내용 입력… [[제목]]으로 연결
+Tags, comma separated|Etiquetas, separadas por comas|Tags, mit Komma getrennt|Étiquettes, séparées par des virgules|Marcadores, separados por vírgulas|Теги через запятую|وسوم مفصولة بفواصل|标签，用逗号分隔|タグ（カンマ区切り）|태그 (쉼표로 구분)
+Link to a note…|Enlazar a una nota…|Mit Notiz verlinken…|Lier à une note…|Ligar a uma nota…|Ссылка на заметку…|ربط بملاحظة…|链接到笔记…|ノートにリンク…|노트에 연결…
+Save note|Guardar nota|Notiz speichern|Enregistrer la note|Salvar nota|Сохранить заметку|حفظ الملاحظة|保存笔记|ノートを保存|노트 저장
+Update note|Actualizar nota|Notiz aktualisieren|Mettre à jour|Atualizar nota|Обновить заметку|تحديث الملاحظة|更新笔记|ノートを更新|노트 업데이트
+Cancel|Cancelar|Abbrechen|Annuler|Cancelar|Отмена|إلغاء|取消|キャンセル|취소
+Search notes|Buscar notas|Notizen suchen|Rechercher des notes|Buscar notas|Поиск заметок|ابحث في الملاحظات|搜索笔记|ノートを検索|노트 검색
+No notes found.|No se encontraron notas.|Keine Notizen gefunden.|Aucune note trouvée.|Nenhuma nota encontrada.|Заметки не найдены.|لا توجد ملاحظات.|没有找到笔记。|ノートがありません。|노트가 없습니다.
+Linked from:|Enlazada desde:|Verlinkt von:|Liée depuis :|Ligada em:|Ссылки отсюда:|مرتبطة من:|链接来源：|リンク元：|연결된 곳:
+words|palabras|Wörter|mots|palavras|слов|كلمات|字词|語|단어
+Add your own MP3s or other audio files and they stay in your library.|Añade tus MP3 u otros audios y se quedan en tu biblioteca.|Füge eigene MP3s oder Audiodateien hinzu; sie bleiben in deiner Bibliothek.|Ajoutez vos MP3 ou autres fichiers audio à votre bibliothèque.|Adicione seus MP3 ou outros áudios; eles ficam na sua biblioteca.|Добавляйте MP3 и другие аудиофайлы — они останутся в библиотеке.|أضف ملفات MP3 أو غيرها وستبقى في مكتبتك.|添加你的 MP3 或其他音频文件，它们会保存在音乐库中。|MP3などの音声ファイルを追加すると、ライブラリに保存されます。|MP3 등 오디오 파일을 추가하면 보관함에 저장됩니다.
+Add your songs|Añadir canciones|Songs hinzufügen|Ajouter des chansons|Adicionar músicas|Добавить песни|أضف أغانيك|添加歌曲|曲を追加|노래 추가
+Remove my songs|Quitar mis canciones|Meine Songs entfernen|Supprimer mes chansons|Remover minhas músicas|Удалить мои песни|إزالة أغانيّ|删除我的歌曲|曲を削除|내 노래 삭제
+All|Todas|Alle|Tout|Todas|Все|الكل|全部|すべて|전체
+Liked|Favoritas|Favoriten|Aimées|Curtidas|Любимые|المفضلة|喜欢|お気に入り|좋아요
+Recent|Recientes|Zuletzt|Récentes|Recentes|Недавние|الأخيرة|最近|最近|최근
+Pick a track|Elige una canción|Titel wählen|Choisissez un morceau|Escolha uma faixa|Выберите трек|اختر مقطعًا|选择曲目|曲を選択|곡을 선택하세요
+Add your songs to get started.|Añade canciones para empezar.|Füge Songs hinzu, um loszulegen.|Ajoutez des chansons pour commencer.|Adicione músicas para começar.|Добавьте песни, чтобы начать.|أضف أغاني للبدء.|添加歌曲即可开始。|曲を追加して始めましょう。|노래를 추가해 시작하세요.
+Add a song first|Primero añade una canción|Füge zuerst einen Song hinzu|Ajoutez d’abord une chanson|Adicione uma música primeiro|Сначала добавьте песню|أضف أغنية أولاً|请先添加歌曲|先に曲を追加してください|먼저 노래를 추가하세요
+My music|Mi música|Meine Musik|Ma musique|Minhas músicas|Моя музыка|موسيقاي|我的音乐|マイミュージック|내 음악
+A multiplayer VR survival and exploration game for Meta Quest, made by RaptorVR. Still in development.|Juego VR multijugador de supervivencia y exploración para Meta Quest, de RaptorVR. Aún en desarrollo.|Ein VR-Mehrspielerspiel über Überleben und Erkunden für Meta Quest von RaptorVR. Noch in Entwicklung.|Jeu VR multijoueur de survie et d’exploration pour Meta Quest, par RaptorVR. Encore en développement.|Jogo VR multijogador de sobrevivência e exploração para Meta Quest, da RaptorVR. Ainda em desenvolvimento.|Многопользовательская VR-игра о выживании и исследовании для Meta Quest от RaptorVR. Ещё в разработке.|لعبة واقع افتراضي جماعية للبقاء والاستكشاف على Meta Quest من RaptorVR. ما زالت قيد التطوير.|RaptorVR 为 Meta Quest 制作的多人 VR 生存探索游戏，仍在开发中。|RaptorVRが制作中の、Meta Quest向けマルチプレイVRサバイバル探索ゲーム。開発中です。|RaptorVR가 만드는 Meta Quest용 멀티플레이 VR 생존 탐험 게임. 개발 중입니다.
+Platforms|Plataformas|Plattformen|Plateformes|Plataformas|Платформы|المنصات|平台|対応機種|플랫폼
+Quest 2, Quest 3S and Quest 3|Quest 2, Quest 3S y Quest 3|Quest 2, Quest 3S und Quest 3|Quest 2, Quest 3S et Quest 3|Quest 2, Quest 3S e Quest 3|Quest 2, Quest 3S и Quest 3|Quest 2 وQuest 3S وQuest 3|Quest 2、Quest 3S 和 Quest 3|Quest 2、Quest 3S、Quest 3|Quest 2, Quest 3S, Quest 3
+Genre|Género|Genre|Genre|Gênero|Жанр|النوع|类型|ジャンル|장르
+Adventure, exploration, survival|Aventura, exploración, supervivencia|Abenteuer, Erkundung, Überleben|Aventure, exploration, survie|Aventura, exploração, sobrevivência|Приключения, исследование, выживание|مغامرة واستكشاف وبقاء|冒险、探索、生存|アドベンチャー、探索、サバイバル|어드벤처, 탐험, 생존
+Players|Jugadores|Spieler|Joueurs|Jogadores|Игроки|اللاعبون|玩家|プレイヤー|플레이어
+Online, one shared world|En línea, un mundo compartido|Online, eine gemeinsame Welt|En ligne, un monde partagé|Online, um mundo compartilhado|Онлайн, один общий мир|عبر الإنترنت في عالم مشترك|在线，共享同一世界|オンライン、共有ワールド|온라인, 하나의 공유 세계
+Release|Lanzamiento|Veröffentlichung|Sortie|Lançamento|Выход|الإصدار|发布|リリース|출시
+Targeted before 2028|Previsto antes de 2028|Geplant vor 2028|Prévue avant 2028|Previsto para antes de 2028|Планируется до 2028 года|مستهدف قبل 2028|目标在 2028 年前|2028年より前を予定|2028년 이전 목표
+About the game|Sobre el juego|Über das Spiel|À propos du jeu|Sobre o jogo|Об игре|عن اللعبة|关于游戏|ゲームについて|게임 소개
+Explore a huge island of about 17 × 19 miles with forests, desert, snowy mountains, plains and caves.|Explora una isla enorme de unas 17 × 19 millas con bosques, desierto, montañas nevadas, llanuras y cuevas.|Erkunde eine riesige Insel von etwa 17 × 19 Meilen mit Wäldern, Wüste, Schneebergen, Ebenen und Höhlen.|Explorez une île d’environ 17 × 19 miles : forêts, désert, montagnes enneigées, plaines et grottes.|Explore uma ilha enorme de cerca de 17 × 19 milhas com florestas, deserto, montanhas nevadas, planícies e cavernas.|Исследуйте огромный остров примерно 17 × 19 миль: леса, пустыня, снежные горы, равнины и пещеры.|استكشف جزيرة ضخمة بمساحة نحو 17 × 19 ميلاً فيها غابات وصحراء وجبال ثلجية وسهول وكهوف.|探索约 17 × 19 英里的巨大岛屿，有森林、沙漠、雪山、平原和洞穴。|約17×19マイルの巨大な島で、森、砂漠、雪山、平原、洞窟を探索しよう。|숲, 사막, 설산, 평원, 동굴이 있는 약 17 × 19마일의 거대한 섬을 탐험하세요.
+A giant spawn tree stands at the central hub, with a cave entrance at its roots.|Un árbol gigante de aparición se alza en el centro, con una cueva entre sus raíces.|In der Mitte steht ein riesiger Spawn-Baum mit einem Höhleneingang an den Wurzeln.|Un arbre d’apparition géant se dresse au centre, avec une grotte entre ses racines.|Uma árvore gigante de surgimento fica no centro, com uma caverna nas raízes.|В центре стоит гигантское дерево появления со входом в пещеру у корней.|شجرة ظهور عملاقة في المركز، وعند جذورها مدخل كهف.|中心枢纽矗立着一棵巨大的出生树，树根处有洞穴入口。|中央には巨大なスポーンツリーがあり、根元に洞窟の入口があります。|중앙에는 거대한 스폰 나무가 있고 뿌리에 동굴 입구가 있습니다.
+A volcanic island sits off the coast, and big updates change the map itself.|Hay una isla volcánica frente a la costa, y las grandes actualizaciones cambian el mapa.|Vor der Küste liegt eine Vulkaninsel, und große Updates verändern die Karte.|Une île volcanique se trouve au large, et les grosses mises à jour changent la carte.|Há uma ilha vulcânica na costa, e grandes atualizações mudam o mapa.|У побережья лежит вулканический остров, а крупные обновления меняют карту.|جزيرة بركانية قبالة الساحل، والتحديثات الكبيرة تغيّر الخريطة نفسها.|海岸外有一座火山岛，大型更新会改变地图本身。|沖には火山島があり、大型アップデートでマップが変化します。|해안 앞에는 화산섬이 있고, 대형 업데이트로 지도가 바뀝니다.
+The story comes together through audio tapes, documents and restricted areas.|La historia se descubre con cintas de audio, documentos y zonas restringidas.|Die Story erschließt sich durch Tonbänder, Dokumente und Sperrgebiete.|L’histoire se révèle via des cassettes, des documents et des zones interdites.|A história se revela por fitas de áudio, documentos e áreas restritas.|Сюжет раскрывается через аудиозаписи, документы и закрытые зоны.|تتكشف القصة عبر الأشرطة الصوتية والوثائق والمناطق المحظورة.|故事通过录音带、文件和禁区逐步拼凑出来。|物語は音声テープ、文書、立入禁止区域を通じて明らかになります。|이야기는 오디오 테이프, 문서, 제한 구역을 통해 드러납니다.
+Built in Unity, with a fixed virtual height so standing and sitting both work.|Hecho en Unity, con altura virtual fija para jugar de pie o sentado.|In Unity gebaut, mit fester virtueller Höhe für Stehen und Sitzen.|Créé avec Unity, avec une taille virtuelle fixe pour jouer debout ou assis.|Feito em Unity, com altura virtual fixa para jogar em pé ou sentado.|Сделана на Unity с фиксированной виртуальной высотой: можно играть стоя и сидя.|مبنية على Unity بارتفاع افتراضي ثابت لتلعب واقفًا أو جالسًا.|使用 Unity 制作，固定虚拟身高，站着坐着都能玩。|Unity製。仮想身長が固定なので、立っても座っても遊べます。|Unity로 제작했으며 가상 키가 고정되어 서서도 앉아서도 즐길 수 있습니다.
+Visit the website|Visitar el sitio web|Website besuchen|Voir le site|Visitar o site|Открыть сайт|زيارة الموقع|访问网站|ウェブサイトへ|웹사이트 방문
+Lore archive|Archivo de la historia|Lore-Archiv|Archives de l’histoire|Arquivo da história|Архив лора|أرشيف القصة|背景故事档案|ロア保管庫|세계관 자료실
+Join the Discord|Unirse al Discord|Discord beitreten|Rejoindre le Discord|Entrar no Discord|Наш Discord|انضم إلى Discord|加入 Discord|Discordに参加|Discord 참여
+Details change as the game is developed.|Los detalles cambian durante el desarrollo.|Details ändern sich während der Entwicklung.|Les détails évoluent avec le développement.|Os detalhes mudam durante o desenvolvimento.|Детали меняются по ходу разработки.|قد تتغير التفاصيل أثناء التطوير.|细节会随开发而变化。|内容は開発に伴い変わります。|세부 사항은 개발 중 바뀔 수 있습니다.
+Build 3D models out of shapes, then download them for your game. Saved in this browser.|Crea modelos 3D con formas y descárgalos para tu juego. Se guardan en este navegador.|Baue 3D-Modelle aus Formen und lade sie für dein Spiel herunter. In diesem Browser gespeichert.|Créez des modèles 3D avec des formes, puis téléchargez-les. Enregistrés dans ce navigateur.|Monte modelos 3D com formas e baixe para seu jogo. Salvos neste navegador.|Собирайте 3D-модели из фигур и скачивайте для игры. Хранятся в этом браузере.|ابنِ نماذج ثلاثية الأبعاد من الأشكال ثم نزّلها للعبتك. تُحفظ في هذا المتصفح.|用形状搭建 3D 模型，然后下载用于你的游戏。保存在此浏览器中。|図形で3Dモデルを作り、ゲーム用にダウンロードできます。このブラウザに保存されます。|도형으로 3D 모델을 만들어 게임용으로 내려받으세요. 이 브라우저에 저장됩니다.
+Cube|Cubo|Würfel|Cube|Cubo|Куб|مكعب|立方体|立方体|정육면체
+Sphere|Esfera|Kugel|Sphère|Esfera|Сфера|كرة|球体|球|구
+Cylinder|Cilindro|Zylinder|Cylindre|Cilindro|Цилиндр|أسطوانة|圆柱|円柱|원기둥
+Cone|Cono|Kegel|Cône|Cone|Конус|مخروط|圆锥|円錐|원뿔
+Pyramid|Pirámide|Pyramide|Pyramide|Pirâmide|Пирамида|هرم|棱锥|ピラミッド|피라미드
+Ring|Anillo|Ring|Anneau|Anel|Кольцо|حلقة|圆环|リング|고리
+Move|Mover|Bewegen|Déplacer|Mover|Перемещение|تحريك|移动|移動|이동
+Size|Tamaño|Größe|Taille|Tamanho|Размер|الحجم|大小|サイズ|크기
+Rotate|Girar|Drehen|Pivoter|Girar|Поворот|تدوير|旋转|回転|회전
+Position|Posición|Position|Position|Posição|Позиция|الموضع|位置|位置|위치
+Selected:|Seleccionado:|Ausgewählt:|Sélection :|Selecionado:|Выбрано:|المحدد:|已选择：|選択中：|선택됨:
+Drag an arrow to move it, or drag the shape to slide it.|Arrastra una flecha para moverlo, o la forma para deslizarla.|Ziehe einen Pfeil oder die Form selbst.|Tirez une flèche, ou faites glisser la forme.|Arraste uma seta, ou a própria forma.|Тяните стрелку или саму фигуру.|اسحب سهمًا لتحريكه، أو اسحب الشكل نفسه.|拖动箭头移动，或直接拖动形状。|矢印か図形をドラッグして動かします。|화살표나 도형을 끌어 옮기세요.
+Drag a square to stretch it, or the white dot to resize it all.|Arrastra un cuadrado para estirar, o el punto blanco para escalar todo.|Quadrat ziehen zum Strecken, weißen Punkt für alles.|Tirez un carré pour étirer, ou le point blanc pour tout redimensionner.|Arraste um quadrado para esticar, ou o ponto branco para redimensionar tudo.|Тяните квадрат для растяжения или белую точку для всего размера.|اسحب مربعًا للتمديد، أو النقطة البيضاء لتغيير الحجم كله.|拖动方块拉伸，或拖动白点整体缩放。|四角で伸ばし、白い点で全体を拡大縮小します。|사각형으로 늘리고, 흰 점으로 전체 크기를 바꾸세요.
+Drag a ring to turn it.|Arrastra un anillo para girarlo.|Ziehe einen Ring zum Drehen.|Tirez un anneau pour pivoter.|Arraste um anel para girar.|Тяните кольцо для поворота.|اسحب حلقة لتدويره.|拖动圆环旋转。|輪をドラッグして回します。|고리를 끌어 회전하세요.
+Add a shape, or click one to select it. Drag empty space to look around.|Añade una forma o haz clic para seleccionarla. Arrastra el fondo para mirar.|Füge eine Form hinzu oder klicke eine an. Ziehe den Hintergrund zum Umsehen.|Ajoutez ou cliquez une forme. Faites glisser le vide pour tourner la vue.|Adicione ou clique numa forma. Arraste o fundo para olhar em volta.|Добавьте фигуру или щёлкните по ней. Тяните пустое место для обзора.|أضف شكلاً أو انقر عليه لتحديده. اسحب الفراغ للنظر حولك.|添加或点击形状进行选择。拖动空白处旋转视角。|図形を追加かクリックで選択。余白をドラッグで視点移動。|도형을 추가하거나 클릭해 선택하세요. 빈 곳을 끌면 시점이 돌아갑니다.
+Copied|Copiado:|Kopiert:|Copié :|Copiado:|Скопировано:|تم النسخ:|已复制：|コピー：|복사됨:
+Press Ctrl+V to paste it.|Pulsa Ctrl+V para pegar.|Mit Strg+V einfügen.|Ctrl+V pour coller.|Pressione Ctrl+V para colar.|Нажмите Ctrl+V для вставки.|اضغط Ctrl+V للصق.|按 Ctrl+V 粘贴。|Ctrl+V で貼り付け。|Ctrl+V로 붙여넣으세요.
+Zoom in|Acercar|Vergrößern|Zoom avant|Aproximar|Приблизить|تكبير|放大|拡大|확대
+Zoom out|Alejar|Verkleinern|Zoom arrière|Afastar|Отдалить|تصغير|缩小|縮小|축소
+Undo|Deshacer|Rückgängig|Annuler|Desfazer|Отменить|تراجع|撤销|元に戻す|실행 취소
+Clear|Borrar todo|Leeren|Effacer|Limpar|Очистить|مسح|清空|クリア|지우기
+Clear the whole model?|¿Borrar todo el modelo?|Das ganze Modell löschen?|Effacer tout le modèle ?|Limpar o modelo inteiro?|Очистить всю модель?|مسح النموذج بالكامل؟|清空整个模型？|モデルをすべて消しますか？|모델 전체를 지울까요?
+Download .obj|Descargar .obj|.obj herunterladen|Télécharger .obj|Baixar .obj|Скачать .obj|تنزيل .obj|下载 .obj|.objをダウンロード|.obj 다운로드
+Color|Color|Farbe|Couleur|Cor|Цвет|اللون|颜色|色|색상
+Duplicate|Duplicar|Duplizieren|Dupliquer|Duplicar|Дублировать|تكرار|复制一份|複製|복제
+Delete|Eliminar|Löschen|Supprimer|Excluir|Удалить|حذف|删除|削除|삭제
+Delete?|¿Eliminar?|Löschen?|Supprimer ?|Excluir?|Удалить?|حذف؟|删除？|削除？|삭제?
+Delete all your songs from your account, on every device?|¿Eliminar todas tus canciones de la cuenta, en todos los dispositivos?|Alle Songs aus dem Konto auf allen Geräten löschen?|Supprimer toutes vos chansons du compte, sur tous les appareils ?|Excluir todas as músicas da conta, em todos os aparelhos?|Удалить все песни из аккаунта на всех устройствах?|حذف كل أغانيك من الحساب على جميع الأجهزة؟|从账户中删除所有歌曲（所有设备）？|アカウントの全曲を全端末から削除しますか？|계정의 모든 노래를 모든 기기에서 삭제할까요?
+Draw anything you want. Your drawing is kept in this browser.|Dibuja lo que quieras. Se guarda en este navegador.|Zeichne, was du willst. Es bleibt in diesem Browser.|Dessinez ce que vous voulez. Conservé dans ce navigateur.|Desenhe o que quiser. Fica salvo neste navegador.|Рисуйте что угодно. Рисунок хранится в этом браузере.|ارسم ما تشاء. يُحفظ رسمك في هذا المتصفح.|随心绘画。画作保存在此浏览器中。|自由に描けます。絵はこのブラウザに保存されます。|무엇이든 그려 보세요. 그림은 이 브라우저에 보관됩니다.
+Brush|Pincel|Pinsel|Pinceau|Pincel|Кисть|فرشاة|画笔|ブラシ|브러시
+Eraser|Borrador|Radierer|Gomme|Borracha|Ластик|ممحاة|橡皮擦|消しゴム|지우개
+Fill|Rellenar|Füllen|Remplir|Preencher|Заливка|تعبئة|填充|塗りつぶし|채우기
+Line|Línea|Linie|Ligne|Linha|Линия|خط|直线|直線|선
+Rectangle|Rectángulo|Rechteck|Rectangle|Retângulo|Прямоугольник|مستطيل|矩形|四角形|사각형
+Circle|Círculo|Kreis|Cercle|Círculo|Круг|دائرة|圆形|円|원
+Opacity|Opacidad|Deckkraft|Opacité|Opacidade|Прозрачность|الشفافية|不透明度|不透明度|불투명도
+Download|Descargar|Herunterladen|Télécharger|Baixar|Скачать|تنزيل|下载|ダウンロード|다운로드
+Save to Gallery|Guardar en la galería|In Galerie speichern|Ajouter à la galerie|Salvar na galeria|В галерею|حفظ في المعرض|保存到图库|ギャラリーに保存|갤러리에 저장
+Saved to your Gallery|Guardado en tu galería|In deiner Galerie gespeichert|Ajouté à votre galerie|Salvo na sua galeria|Сохранено в галерею|تم الحفظ في معرضك|已保存到图库|ギャラリーに保存しました|갤러리에 저장됨
+Clear the whole drawing?|¿Borrar todo el dibujo?|Die ganze Zeichnung löschen?|Effacer tout le dessin ?|Limpar o desenho inteiro?|Очистить весь рисунок?|مسح الرسم بالكامل؟|清空整幅画？|絵をすべて消しますか？|그림 전체를 지울까요?
+Keep your images, wallpapers and photos in one place. They stay in this browser.|Guarda imágenes, fondos y fotos en un solo lugar. Se quedan en este navegador.|Bilder, Hintergründe und Fotos an einem Ort. Sie bleiben in diesem Browser.|Vos images, fonds d’écran et photos au même endroit, dans ce navigateur.|Imagens, papéis de parede e fotos num só lugar, neste navegador.|Картинки, обои и фото в одном месте. Хранятся в этом браузере.|احتفظ بصورك وخلفياتك في مكان واحد. تبقى في هذا المتصفح.|把图片、壁纸和照片集中保存在此浏览器中。|画像・壁紙・写真をまとめて、このブラウザに保存します。|이미지, 배경화면, 사진을 이 브라우저 한곳에 보관하세요.
+Add images|Añadir imágenes|Bilder hinzufügen|Ajouter des images|Adicionar imagens|Добавить изображения|إضافة صور|添加图片|画像を追加|이미지 추가
+Remove all|Quitar todo|Alle entfernen|Tout supprimer|Remover tudo|Удалить всё|إزالة الكل|全部删除|すべて削除|모두 삭제
+No images yet. Tap “＋ Add images” to start your gallery.|Aún no hay imágenes. Pulsa “Añadir imágenes” para empezar.|Noch keine Bilder. Tippe auf „Bilder hinzufügen“.|Aucune image. Touchez « Ajouter des images ».|Nenhuma imagem ainda. Toque em “Adicionar imagens”.|Пока нет изображений. Нажмите «Добавить изображения».|لا صور بعد. اضغط «إضافة صور» للبدء.|还没有图片。点击“添加图片”开始。|画像はまだありません。「画像を追加」を押してください。|아직 이미지가 없습니다. “이미지 추가”를 눌러 시작하세요.
+Close|Cerrar|Schließen|Fermer|Fechar|Закрыть|إغلاق|关闭|閉じる|닫기
+Customization|Personalización|Anpassung|Personnalisation|Personalização|Настройка|التخصيص|个性化|カスタマイズ|꾸미기
+Make it yours. Changes save automatically.|Hazlo tuyo. Los cambios se guardan solos.|Mach es zu deinem. Änderungen werden automatisch gespeichert.|Faites-en le vôtre. Enregistrement automatique.|Deixe do seu jeito. As mudanças são salvas sozinhas.|Настройте под себя. Изменения сохраняются автоматически.|اجعله كما تحب. تُحفظ التغييرات تلقائيًا.|打造你的风格，更改会自动保存。|自分好みに。変更は自動保存されます。|내 마음대로 꾸미세요. 자동 저장됩니다.
+Language|Idioma|Sprache|Langue|Idioma|Язык|اللغة|语言|言語|언어
+Accent|Color de acento|Akzentfarbe|Couleur d’accent|Cor de destaque|Акцент|لون التمييز|强调色|アクセント色|강조 색
+Background|Fondo|Hintergrund|Arrière-plan|Fundo|Фон|الخلفية|背景|背景|배경
+Nebula|Nebulosa|Nebel|Nébuleuse|Nebulosa|Туманность|سديم|星云|星雲|성운
+Aurora|Aurora|Polarlicht|Aurore|Aurora|Сияние|الشفق|极光|オーロラ|오로라
+Solid|Sólido|Einfarbig|Uni|Sólido|Сплошной|لون واحد|纯色|単色|단색
+Clock style|Estilo del reloj|Uhrenstil|Style d’horloge|Estilo do relógio|Стиль часов|شكل الساعة|时钟样式|時計のスタイル|시계 스타일
+Classic|Clásico|Klassisch|Classique|Clássico|Классика|كلاسيكي|经典|クラシック|클래식
+Digital|Digital|Digital|Numérique|Digital|Цифровые|رقمي|数字|デジタル|디지털
+Neon|Neón|Neon|Néon|Neon|Неон|نيون|霓虹|ネオン|네온
+Elegant|Elegante|Elegant|Élégant|Elegante|Элегантные|أنيق|优雅|エレガント|우아함
+Analog|Analógico|Analog|Analogique|Analógico|Стрелочные|عقارب|指针|アナログ|아날로그
+Time format|Formato de hora|Zeitformat|Format de l’heure|Formato de hora|Формат времени|تنسيق الوقت|时间格式|時刻の形式|시간 형식
+12-hour|12 horas|12 Stunden|12 heures|12 horas|12 часов|12 ساعة|12 小时制|12時間|12시간
+24-hour (military)|24 horas|24 Stunden|24 heures|24 horas|24 часа|24 ساعة|24 小时制|24時間|24시간
+Layout|Diseño|Layout|Disposition|Layout|Макет|التخطيط|布局|レイアウト|레이아웃
+Comfortable|Cómodo|Bequem|Confortable|Confortável|Просторный|مريح|宽松|ゆったり|여유롭게
+Compact|Compacto|Kompakt|Compact|Compacto|Компактный|مضغوط|紧凑|コンパクト|촘촘하게
+Search notes, songs, settings… (press /)|Buscar notas, canciones, ajustes… (pulsa /)|Notizen, Songs, Einstellungen suchen… (/)|Rechercher notes, chansons, réglages… (/)|Buscar notas, músicas, ajustes… (tecle /)|Поиск заметок, песен, настроек… (/)|ابحث في الملاحظات والأغاني والإعدادات… (/)|搜索笔记、歌曲、设置…（按 /）|ノート・曲・設定を検索…（/）|노트, 노래, 설정 검색… (/)
+Open this page|Abrir esta página|Seite öffnen|Ouvrir cette page|Abrir esta página|Открыть страницу|افتح هذه الصفحة|打开此页面|このページを開く|이 페이지 열기
+Page|Página|Seite|Page|Página|Страница|صفحة|页面|ページ|페이지
+Note|Nota|Notiz|Note|Nota|Заметка|ملاحظة|笔记|ノート|노트
+Song|Canción|Song|Chanson|Música|Песня|أغنية|歌曲|曲|노래
+Setting|Ajuste|Einstellung|Réglage|Ajuste|Настройка|إعداد|设置|設定|설정
+Image|Imagen|Bild|Image|Imagem|Картинка|صورة|图片|画像|이미지
+Activity|Actividad|Aktivität|Activité|Atividade|Действие|نشاط|活动|操作|활동
+Tap to play|Toca para reproducir|Zum Abspielen tippen|Toucher pour écouter|Toque para ouvir|Нажмите, чтобы играть|اضغط للتشغيل|点击播放|タップで再生|눌러서 재생`;
+const LANG=(()=>{try{const v=JSON.parse(localStorage.getItem('inf_lang'));return LANGS.some(l=>l[0]===v)?v:'en'}catch(e){return 'en'}})();
+const LOC=LANG==='en'?[]:LANG;
+const DICT=new Map();
+if(LANG!=='en'){const col=LANGS.findIndex(l=>l[0]===LANG);WORDS.trim().split('\n').forEach(l=>{const p=l.split('|');DICT.set(p[0],p[col])})}
+function T(text){
+  if(LANG==='en')return text;
+  const[,pre,core,post]=/^(\s*(?:[＋✥⤢⟳]\s*)?)([\s\S]*?)((?:\s*[↗✓✦])?\s*)$/.exec(text);
+  let m,out=DICT.get(core);
+  if(out===undefined){
+    if(m=/^(Signed in as|Saved note:|Edited note:|Played) ([\s\S]*)$/.exec(core))out=T(m[1])+' '+m[2];
+    else if(m=/^Selected: (\w+)\. (.*)$/.exec(core))out=T('Selected:')+' '+T(m[1])+'. '+T(m[2]);
+    else if(m=/^Copied (\w+)\. (Press Ctrl\+V to paste it\.)$/.exec(core))out=T('Copied')+' '+T(m[1])+'. '+T(m[2]);
+    else if(m=/^(\d+) words · (.*)$/.exec(core))out=m[1]+' '+T('words')+' · '+m[2];
+  }
+  return out===undefined?text:pre+out+post}
+function startTranslating(){
+  if(LANG==='en')return;
+  const mine='#notes .card>.row b,#notes .card>p,#notes .tag,#ntags,#nlink option:not([value=""]),#tracks b,#gal .cap,#lang,script,style';
+  const text=n=>{if(!n.parentElement||n.parentElement.closest(mine))return;const v=T(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v};
+  const attrs=el=>['placeholder','title','aria-label'].forEach(a=>{const v=el.getAttribute(a);if(v){const t=T(v);if(t!==v)el.setAttribute(a,t)}});
+  const walk=n=>{if(n.nodeType===3)return text(n);if(n.nodeType!==1)return;attrs(n);n.childNodes.forEach(walk)};
+  walk(document.body);
+  new MutationObserver(list=>list.forEach(r=>r.type==='characterData'?text(r.target):r.addedNodes.forEach(walk))).observe(document.body,{subtree:true,childList:true,characterData:true});
+}
+const tabs=[['home','⌂','Home'],['work','✎','Notes'],['music','♫','Music'],['art','❀','Art'],['models','◆','Models'],['gallery','▣','Gallery'],['foundx','✦','Found-X'],['themes','◐','Style']];
 $('#nav').innerHTML='<div class="logo">∞</div>'+tabs.map(t=>`<button data-t="${t[0]}" title="${t[2]}">${t[1]}<small>${t[2]}</small></button>`).join('');
 let recent=ld('recent',['Welcome to Infinity']);
 function log(m){recent.unshift(m);recent=recent.slice(0,6);sv('recent',recent);renderHome()}
@@ -209,9 +392,20 @@ const shortcuts=[['Write a note','work'],['Listen','music']];
 $('#short').innerHTML=shortcuts.map(s=>`<span class="chip" data-g="${s[1]}">${s[0]}</span>`).join('');
 $('#short').insertAdjacentHTML('beforeend',aiLinks.map(l=>`<a class="chip" href="${l[1]}" target="_blank" rel="noopener" style="text-decoration:none">${l[0]} ↗</a>`).join(''));
 $$('[data-g]').forEach(c=>c.onclick=()=>go(c.dataset.g));
-function tick(){const d=new Date();$('#clock').textContent=d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});$('#date').textContent=d.toLocaleDateString([],{weekday:'long',month:'long',day:'numeric'});
+let clk=ld('clock',{style:'classic',h24:false});
+function analog(d){const hand=(deg,len,w,col)=>'<line x1="50" y1="50" x2="'+(50+len*Math.sin(deg*Math.PI/180))+'" y2="'+(50-len*Math.cos(deg*Math.PI/180))+'" stroke="'+col+'" stroke-width="'+w+'" stroke-linecap="round"/>';
+  let marks='';for(let i=0;i<12;i++)marks+='<circle cx="'+(50+40*Math.sin(i*Math.PI/6))+'" cy="'+(50-40*Math.cos(i*Math.PI/6))+'" r="'+(i%3?1.2:2.4)+'" fill="currentColor"/>';
+  return '<svg viewBox="0 0 100 100" role="img" aria-label="'+d.toLocaleTimeString()+'"><circle cx="50" cy="50" r="47" fill="none" style="stroke:var(--a1)" stroke-width="3"/>'+marks+
+    hand((d.getHours()%12+d.getMinutes()/60)*30,23,4.5,'currentColor')+hand((d.getMinutes()+d.getSeconds()/60)*6,34,3,'var(--a3)')+'<circle cx="50" cy="50" r="3.5" style="fill:var(--a3)"/></svg>'}
+function tick(){const d=new Date(),el=$('#clock');el.className='big '+clk.style;
+if(clk.style==='analog')el.innerHTML=analog(d);else el.textContent=d.toLocaleTimeString(LOC,{hour:'2-digit',minute:'2-digit',hourCycle:clk.h24?'h23':'h12'});$('#date').textContent=d.toLocaleDateString(LOC,{weekday:'long',month:'long',day:'numeric'});
 const h=d.getHours();$('#hi').textContent=(h<12?'Good morning':h<18?'Good afternoon':'Good evening')+' ✦'}
-tick();setInterval(tick,15000);
+tick();setInterval(tick,5000);
+function drawClockOpts(){$$('#cstyle .chip').forEach(c=>c.classList.toggle('on',c.dataset.cs===clk.style));$$('#cfmt .chip').forEach(c=>c.classList.toggle('on',(c.dataset.h==='1')===clk.h24))}
+const setClock=()=>{sv('clock',clk);tick();drawClockOpts()};
+$('#cstyle').onclick=e=>{if(e.target.dataset.cs){clk.style=e.target.dataset.cs;setClock()}};
+$('#cfmt').onclick=e=>{if(e.target.dataset.h){clk.h24=e.target.dataset.h==='1';setClock()}};
+drawClockOpts();
 function renderHome(){$('#recent').innerHTML=recent.map(r=>`<li class="item">${esc(r)}</li>`).join('');$('#ncount').textContent=notes.length}
 // Discover
 const items=[['Tools','Excalidraw','Sketch diagrams that feel hand-drawn.'],['Tools','Regex101','Test and explain regular expressions.'],['Tech','WebGPU demos','See what next-gen graphics in the browser can do.'],['Tech','Rust in the browser','Fast code compiled to WebAssembly.'],['Projects','Open source hub','Find a beginner-friendly project to join.'],['Projects','Hackathon ideas','Starter prompts for weekend builds.'],['Tools','Color palettes','Generate harmonious color schemes.']];
@@ -239,7 +433,7 @@ return '<div class="card" id="n'+n.id+'" style="border-left:4px solid '+NC[n.col
 +'<p class="sub" style="margin:8px 0;white-space:pre-wrap">'+nbody(n)+'</p>'
 +(n.tags.length?'<div>'+n.tags.map(t=>'<span class="tag">#'+esc(t)+'</span>').join(' ')+'</div>':'')
 +(bl.length?'<div class="sub" style="margin:8px 0 0;font-size:12px">Linked from: '+bl.map(b=>'<a class="wl" data-l="'+encodeURIComponent(b.t)+'">'+esc(b.t)+'</a>').join(', ')+'</div>':'')
-+'<div class="sub" style="margin:8px 0 0;font-size:12px">'+w+' words · '+new Date(n.ts).toLocaleDateString()+'</div></div>'}).join('')||'<p class="sub">No notes found.</p>';
++'<div class="sub" style="margin:8px 0 0;font-size:12px">'+w+' words · '+new Date(n.ts).toLocaleDateString(LOC)+'</div></div>'}).join('')||'<p class="sub">No notes found.</p>';
 if(nfocus){const e=$('#n'+nfocus);if(e){e.scrollIntoView({behavior:'smooth',block:'center'});e.classList.add('flash')}nfocus=null}
 refreshSel()}
 $('#notes').onclick=e=>{const a=e.target.closest('[data-a],[data-l]');if(!a)return;
@@ -312,7 +506,7 @@ loadF();
 const pgs=[['home','Home','dashboard clock recent shortcuts'],['work','Notes','workspace notes ideas write'],['music','Music','songs player playlist audio upload'],['gallery','Gallery','images photos pictures wallpapers upload'],['foundx','Foundation-X','game vr quest raptorvr survival exploration island'],['models','Models','3d model design build shapes obj unity'],['art','Art','draw drawing paint sketch brush canvas'],['themes','Style','customization theme color background layout']];
 const gq=$('#gsq'),gr=$('#gres');let gout=[];
 function gsearch(){const q=gq.value.trim().toLowerCase();if(!q){gr.style.display='none';return}const out=[];
-pgs.forEach(p=>{if((p[1]+' '+p[2]).toLowerCase().includes(q))out.push({k:'Page',t:p[1],s:'Open this page',f:()=>go(p[0])})});
+pgs.forEach(p=>{if((p[1]+' '+T(p[1])+' '+p[2]).toLowerCase().includes(q))out.push({k:'Page',t:p[1],s:'Open this page',f:()=>go(p[0])})});
 notes.forEach(n=>{if((n.t+' '+n.b+' '+n.tags.join(' ')).toLowerCase().includes(q)){const i=n.b.toLowerCase().indexOf(q);out.push({k:'Note',t:n.t,s:i>=0?n.b.slice(Math.max(0,i-20),i+60).replace(/\s+/g,' '):n.tags.map(t=>'#'+t).join(' '),f:()=>{nq='';ntag='';$('#nsearch').value='';nfocus=n.id;go('work');renderN()}})}});
 songs.forEach((s,i)=>{if((s[0]+' '+s[1]).toLowerCase().includes(q))out.push({k:'Song',t:s[0],s:'Tap to play',f:()=>{go('music');play(i)}})});
 ['Purple','Pink','Green','Orange','Red','Blue','Teal','Gold','Lime','Magenta','Sunset','Silver'].forEach((n,i)=>{if(('accent color theme '+n).toLowerCase().includes(q))out.push({k:'Setting',t:n+' accent',s:'Apply this color',f:()=>{th.a=i;sv('theme',th);applyT();go('themes')}})});
@@ -422,7 +616,7 @@ $('#asignout').onclick=async()=>{
   resetForm();renderN();renderM();renderHome();loadF()};
 const clearHere=$('#mclr').onclick;
 $('#mclr').onclick=async()=>{
-  if(user){if(!confirm('Delete all your songs from your account, on every device?'))return;
+  if(user){if(!confirm(T('Delete all your songs from your account, on every device?')))return;
     await run(async()=>{const rows=ok(await sb.from('songs').select('path'));if(!rows.length)return;const p=rows.map(r=>r.path);ok(await sb.storage.from('music').remove(p));ok(await sb.from('songs').delete().in('path',p))})}
   await clearHere()};
 const addHere=$('#mf').onchange;
@@ -518,32 +712,10 @@ const FIELDS=[['Position','p',.1],['Size','s',.1],['Rotate','r',15]];
 function panel(){const o=parts[sel];
   $('#minfo').textContent=o?'Selected: '+o.k+'. '+({move:'Drag an arrow to move it, or drag the shape to slide it.',size:'Drag a square to stretch it, or the white dot to resize it all.',rotate:'Drag a ring to turn it.'})[mode]:'Add a shape, or click one to select it. Drag empty space to look around.';
   $('#medit').style.display=o?'block':'none';if(!o)return;
-  $('#mcol').value=o.c;showColor(o.c);
+  $('#mcol').value=o.c;
   $('#mnums').innerHTML=FIELDS.map(([label,k,st])=>'<div class="row" style="margin-bottom:8px;flex-wrap:wrap"><span style="width:70px">'+label+'</span>'+
     ['X','Y','Z'].map((ax,i)=>'<label>'+ax+' <input type="number" step="'+st+'" data-f="'+k+i+'" value="'+(+o[k][i].toFixed(2))+'" style="width:82px"></label>').join('')+'</div>').join('')}
 const refresh=()=>{save();panel();draw()};
-// Color wheel: angle picks the color, distance from the middle picks how strong it is
-let hsv=[0,0,1],painting=false,valStart=false;
-const wc=$('#mwheel'),wx=wc.getContext('2d'),R=90;
-const toHex=([h,s,v])=>'#'+[5,3,1].map(n=>{const k=(n+h/60)%6;return Math.round(255*(v-v*s*Math.max(0,Math.min(k,4-k,1)))).toString(16).padStart(2,'0')}).join('');
-function toHsv(hex){const[r,g,b]=rgb(hex),v=Math.max(r,g,b),d=v-Math.min(r,g,b);
-  const h=!d?0:v===r?((g-b)/d+6)%6:v===g?(b-r)/d+2:(r-g)/d+4;return[h*60,v?d/v:0,v]}
-const disc=wx.createImageData(180,180);
-for(let y=0;y<180;y++)for(let x=0;x<180;x++){const dx=x+.5-R,dy=y+.5-R,d=Math.hypot(dx,dy),i=(y*180+x)*4;
-  const c=toHex([(Math.atan2(dy,dx)*180/Math.PI+360)%360,Math.min(1,d/R),1]);
-  [1,3,5].forEach((p,n)=>disc.data[i+n]=parseInt(c.slice(p,p+2),16));disc.data[i+3]=Math.max(0,Math.min(1,R-d))*255}
-function drawWheel(){wx.putImageData(disc,0,0);const[h,s,v]=hsv,a=h*Math.PI/180;
-  wx.beginPath();wx.arc(R,R,R-.5,0,7);wx.fillStyle='rgba(0,0,0,'+(1-v)+')';wx.fill();
-  wx.beginPath();wx.arc(R+Math.cos(a)*s*(R-8),R+Math.sin(a)*s*(R-8),7,0,7);wx.fillStyle=toHex(hsv);wx.fill();wx.lineWidth=2.5;wx.strokeStyle='#fff';wx.stroke()}
-function showColor(hex){if(toHex(hsv)!==hex)hsv=toHsv(hex);$('#mval').value=Math.round(hsv[2]*100);drawWheel()}
-function paint(){const o=parts[sel];if(!o)return;o.c=toHex(hsv);$('#mcol').value=o.c;drawWheel();draw()}
-function pickWheel(e){const b=wc.getBoundingClientRect(),dx=(e.clientX-b.left)/b.width*180-R,dy=(e.clientY-b.top)/b.height*180-R;
-  hsv=[(Math.atan2(dy,dx)*180/Math.PI+360)%360,Math.min(1,Math.hypot(dx,dy)/(R-8)),hsv[2]||1];$('#mval').value=Math.round(hsv[2]*100);paint()}
-wc.onpointerdown=e=>{if(!parts[sel])return;wc.setPointerCapture(e.pointerId);snap();painting=true;pickWheel(e)};
-wc.onpointermove=e=>{if(painting)pickWheel(e)};
-wc.onpointerup=wc.onpointercancel=()=>{painting=false;save()};
-$('#mval').oninput=e=>{if(!parts[sel])return;if(!valStart){snap();valStart=true}hsv[2]=e.target.value/100;paint()};
-$('#mval').onchange=()=>{valStart=false;save()};
 $('#madd').innerHTML=Object.keys(SHAPES).map(k=>'<button class="chip" data-add="'+k+'">＋ '+k+'</button>').join('');
 $('#madd').onclick=e=>{const k=e.target.dataset.add;if(!k)return;snap();const n=parts.length%5;
   parts.push({k,p:[n*.4,k==='Ring'?.15:.5,n*.4],s:[1,1,1],r:[0,0,0],c:'#8b5cf6'});sel=parts.length-1;refresh()};
@@ -553,7 +725,7 @@ $('#mcol').onchange=e=>{if(!parts[sel])return;snap();parts[sel].c=e.target.value
 $('#mdup').onclick=()=>{if(!parts[sel])return;snap();const o=JSON.parse(JSON.stringify(parts[sel]));o.p[0]+=.5;o.p[2]+=.5;parts.push(o);sel=parts.length-1;refresh()};
 $('#mdel').onclick=()=>{if(!parts[sel])return;snap();parts.splice(sel,1);sel=-1;refresh()};
 $('#mundo').onclick=()=>{if(!hist.length)return;parts=JSON.parse(hist.pop());sel=-1;refresh()};
-$('#mnew').onclick=()=>{if(!parts.length||!confirm('Clear the whole model?'))return;snap();parts=[];sel=-1;refresh()};
+$('#mnew').onclick=()=>{if(!parts.length||!confirm(T('Clear the whole model?')))return;snap();parts=[];sel=-1;refresh()};
 $('#min').onclick=()=>{dist=Math.max(3,dist-1.5);draw()};$('#mout').onclick=()=>{dist=Math.min(30,dist+1.5);draw()};
 cv.onwheel=e=>{e.preventDefault();dist=Math.min(30,Math.max(3,dist+Math.sign(e.deltaY)*.7));draw()};
 cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);const h=grab(e);
@@ -619,31 +791,21 @@ cv.onpointerdown=e=>{if(stroke||e.button>0)return;snap();
 cv.onpointermove=e=>{if(!stroke||e.pointerId!==stroke.id)return;stroke.pts.push(point(e));render()};
 cv.onpointerup=cv.onpointercancel=e=>{if(!stroke||e.pointerId!==stroke.id)return;stroke=null;keep()};
 $('#atools').onclick=e=>{const t=e.target.dataset.tool;if(!t)return;tool=t;$$('#atools .chip').forEach(c=>c.classList.toggle('on',c.dataset.tool===t))};
-// Color wheel: angle picks the color, distance from the middle picks how strong it is
-const wc=$('#awheel'),wx=wc.getContext('2d'),R=80;
-let hsv=[0,0,0],picking=false;
-const hex=([h,s,v])=>'#'+[5,3,1].map(n=>{const k=(n+h/60)%6;return Math.round(255*(v-v*s*Math.max(0,Math.min(k,4-k,1)))).toString(16).padStart(2,'0')}).join('');
-const disc=wx.createImageData(160,160);
-for(let y=0;y<160;y++)for(let x=0;x<160;x++){const dx=x+.5-R,dy=y+.5-R,d=Math.hypot(dx,dy),i=(y*160+x)*4,c=hex([(Math.atan2(dy,dx)*180/Math.PI+360)%360,Math.min(1,d/R),1]);
-  [1,3,5].forEach((p,n)=>disc.data[i+n]=parseInt(c.slice(p,p+2),16));disc.data[i+3]=Math.max(0,Math.min(1,R-d))*255}
-function setInk(){const[h,s]=hsv,a=h*Math.PI/180;$('#acol').value=hex(hsv);$('#anow').style.background=hex(hsv);
-  wx.putImageData(disc,0,0);wx.beginPath();wx.arc(R+Math.cos(a)*s*(R-8),R+Math.sin(a)*s*(R-8),7,0,7);
-  wx.fillStyle=hex(hsv);wx.fill();wx.lineWidth=2.5;wx.strokeStyle='#fff';wx.stroke()}
-function pickInk(e){const b=wc.getBoundingClientRect(),dx=(e.clientX-b.left)/b.width*160-R,dy=(e.clientY-b.top)/b.height*160-R;
-  hsv=[(Math.atan2(dy,dx)*180/Math.PI+360)%360,Math.min(1,Math.hypot(dx,dy)/(R-8)),hsv[2]<.15?1:hsv[2]];$('#aval').value=Math.round(hsv[2]*100);setInk()}
-wc.onpointerdown=e=>{wc.setPointerCapture(e.pointerId);picking=true;pickInk(e)};
-wc.onpointermove=e=>{if(picking)pickInk(e)};
-wc.onpointerup=wc.onpointercancel=()=>{picking=false};
-$('#aval').oninput=e=>{hsv[2]=e.target.value/100;setInk()};
-setInk();
 $('#aundo').onclick=undo;
-$('#aclear').onclick=()=>{if(!confirm('Clear the whole drawing?'))return;snap();white();keep()};
+$('#aclear').onclick=()=>{if(!confirm(T('Clear the whole drawing?')))return;snap();white();keep()};
 $('#adown').onclick=()=>{const a=document.createElement('a');a.href=cv.toDataURL('image/png');a.download='drawing.png';a.click()};
 $('#agal').onclick=()=>cv.toBlob(async blob=>{const name='Drawing '+new Date().toLocaleString();let id=Date.now(),note='Saved to your Gallery ✓';
   try{id=await gadd(new File([blob],name+'.x',{type:'image/png'}))}catch(e){note='Could not save it permanently. Use Download.'}
   gpush(id,name,blob);drawG();$('#amsg').textContent=note;log('Saved a drawing to Gallery')});
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&e.key.toLowerCase()==='z'&&$('#art').classList.contains('on')){e.preventDefault();undo()}});
 })();
+// Language picker
+$('#lang').innerHTML=LANGS.map(l=>'<option value="'+l[0]+'">'+l[1]+'</option>').join('');
+$('#lang').value=LANG;
+$('#lang').onchange=e=>{sv('lang',e.target.value);try{sessionStorage.setItem('inf_back','themes')}catch(x){}location.reload()};
+document.documentElement.lang=LANG;document.documentElement.dir=LANG==='ar'?'rtl':'ltr';
+try{const back=sessionStorage.getItem('inf_back');if(back){sessionStorage.removeItem('inf_back');go(back)}}catch(x){}
+startTranslating();
 </script>
 </body>
 </html>
