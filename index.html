@@ -180,6 +180,17 @@ nav button small{max-width:50px;overflow:hidden;white-space:nowrap;text-overflow
 <div class="row" style="margin-bottom:16px;flex-wrap:wrap"><label class="btn" style="cursor:pointer">＋ Add images<input type="file" id="gf" accept="image/*" multiple hidden></label><button class="btn ghost" id="gclr">Remove all</button></div>
 <div id="gal"></div></section>
 
+<section id="ai"><h1>NULL</h1><p class="sub">Ask me to brainstorm, plan or organize. Powered by Infinity's shared AI connection.</p>
+<div class="card">
+<div class="row" style="margin-bottom:12px;flex-wrap:wrap">
+<span class="tag">SHARED NULL</span>
+<span id="nullProviderStatus" class="tag">● READY TO CONNECT</span>
+</div>
+<div id="nullchat" style="height:300px;overflow:auto;display:flex;flex-direction:column;gap:10px;margin-bottom:12px"></div>
+<div class="row"><input id="nullq" placeholder="Try: ideas for a podcast, or: plan my week"><button class="btn" id="nullsend">Send</button></div>
+<div style="margin-top:10px"><span class="chip" data-np="Give me project ideas">Project ideas</span><span class="chip" data-np="Plan my week">Plan my week</span><span class="chip" data-np="Help me organize my notes">Organize notes</span></div>
+</div></section>
+
 <section id="themes"><h1>Customization</h1><p class="sub">Make it yours. Changes save automatically.</p>
 <div class="card" style="margin-bottom:14px"><h2>Language</h2><select id="lang" aria-label="Language"></select></div>
 <div class="card" style="margin-bottom:14px"><h2>Accent</h2><div id="sws" style="display:flex;flex-wrap:wrap;gap:10px"></div></div>
@@ -190,7 +201,7 @@ nav button small{max-width:50px;overflow:hidden;white-space:nowrap;text-overflow
 
 </main>
 <div id="lb"><img id="lbi" alt=""><div id="lbc" class="sub" style="margin:0"></div><div class="row"><button class="btn ghost" id="lbp">‹</button><button class="btn ghost" id="lbx">Close</button><button class="btn ghost" id="lbn">›</button></div></div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4"></script>
 <script>
 // ---- Paste your two Supabase values between the quotes ----
 const SUPABASE_URL='https://cwmgnbsyjbhbuaymyczv.supabase.co';
@@ -380,7 +391,7 @@ function startTranslating(){
   walk(document.body);
   new MutationObserver(list=>list.forEach(r=>r.type==='characterData'?text(r.target):r.addedNodes.forEach(walk))).observe(document.body,{subtree:true,childList:true,characterData:true});
 }
-const tabs=[['home','⌂','Home'],['work','✎','Notes'],['music','♫','Music'],['art','❀','Art'],['models','◆','Models'],['gallery','▣','Gallery'],['foundx','✦','Found-X'],['themes','◐','Style']];
+const tabs=[['home','⌂','Home'],['work','✎','Notes'],['music','♫','Music'],['art','❀','Art'],['models','◆','Models'],['gallery','▣','Gallery'],['foundx','✦','Found-X'],['ai','✧','NULL'],['themes','◐','Style']];
 $('#nav').innerHTML='<div class="logo">∞</div>'+tabs.map(t=>`<button data-t="${t[0]}" title="${t[2]}">${t[1]}<small>${t[2]}</small></button>`).join('');
 let recent=ld('recent',['Welcome to Infinity']);
 function log(m){recent.unshift(m);recent=recent.slice(0,6);sv('recent',recent);renderHome()}
@@ -503,7 +514,7 @@ $('#pp').onclick=()=>{if(!songs.length){$('#np').textContent='Add a song first';
 if(!ld('nobuiltin',0)){liked=[];played=[];sv('liked',liked);sv('played',played);sv('nobuiltin',1)}
 loadF();
 // Site-wide search
-const pgs=[['home','Home','dashboard clock recent shortcuts'],['work','Notes','workspace notes ideas write'],['music','Music','songs player playlist audio upload'],['gallery','Gallery','images photos pictures wallpapers upload'],['foundx','Foundation-X','game vr quest raptorvr survival exploration island'],['models','Models','3d model design build shapes obj unity'],['art','Art','draw drawing paint sketch brush canvas'],['themes','Style','customization theme color background layout']];
+const pgs=[['home','Home','dashboard clock recent shortcuts'],['work','Notes','workspace notes ideas write'],['music','Music','songs player playlist audio upload'],['gallery','Gallery','images photos pictures wallpapers upload'],['foundx','Foundation-X','game vr quest raptorvr survival exploration island'],['models','Models','3d model design build shapes obj unity'],['art','Art','draw drawing paint sketch brush canvas'],['themes','Style','customization theme color background layout'],['ai','NULL','ai assistant chat ask brainstorm help claude']];
 const gq=$('#gsq'),gr=$('#gres');let gout=[];
 function gsearch(){const q=gq.value.trim().toLowerCase();if(!q){gr.style.display='none';return}const out=[];
 pgs.forEach(p=>{if((p[1]+' '+T(p[1])+' '+p[2]).toLowerCase().includes(q))out.push({k:'Page',t:p[1],s:'Open this page',f:()=>go(p[0])})});
@@ -799,6 +810,89 @@ $('#agal').onclick=()=>cv.toBlob(async blob=>{const name='Drawing '+new Date().t
   gpush(id,name,blob);drawG();$('#amsg').textContent=note;log('Saved a drawing to Gallery')});
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&e.key.toLowerCase()==='z'&&$('#art').classList.contains('on')){e.preventDefault();undo()}});
 })();
+// NULL talks to the Supabase function "null-chat". The Groq key is stored there, never in this page.
+(()=>{
+const box=$('#nullchat'),status=$('#nullProviderStatus');
+const API_ENDPOINT=SUPABASE_URL+'/functions/v1/null-chat';
+let hist=[],busy=false;
+// NULL's note actions (the list of tools it is offered lives in the Supabase function)
+let before=new Map(); // how notes looked before this reply, for Undo
+function runTool(name,a){
+ const find=()=>notes.find(n=>String(n.id)===String(a.id));
+ const tags=v=>(Array.isArray(v)?v:[]).map(t=>String(t).trim().replace(/^#/,'')).filter(Boolean);
+ if(name==='list_notes'){const q=String(a.search||'').toLowerCase(),found=notes.filter(n=>(n.t+' '+n.b+' '+n.tags.join(' ')).toLowerCase().includes(q));
+  return{total:found.length,notes:found.slice(0,40).map(n=>({id:String(n.id),title:n.t,tags:n.tags,preview:n.b.slice(0,80)}))}}
+ if(name==='read_note'){const n=find();return n?{id:String(n.id),title:n.t,tags:n.tags,content:n.b.slice(0,6000),cut_off:n.b.length>6000}:{error:'No note with that id'}}
+ if(name==='add_note'){let id=Date.now();while(notes.some(n=>n.id===id))id++;
+  const n={id,t:String(a.title||'').trim()||'Untitled',b:String(a.content||''),tags:tags(a.tags),pin:false,col:0,ts:Date.now()};
+  notes.unshift(n);before.set(id,null);log('Saved note: '+n.t);saveNotes();return{ok:true,id:String(id)}}
+ if(name==='edit_note'){const n=find();if(!n)return{error:'No note with that id'};
+  if(typeof a.content==='string'&&n.b.length>6000)return{error:'This note is too long to replace safely. Use append.'};
+  if(!before.has(n.id))before.set(n.id,JSON.parse(JSON.stringify(n)));
+  const old=n.t;
+  if(String(a.title||'').trim())n.t=String(a.title).trim();
+  if(typeof a.content==='string'&&a.content)n.b=a.content;
+  if(a.append)n.b+=(n.b?'\n':'')+a.append;
+  if(Array.isArray(a.tags))n.tags=tags(a.tags);
+  n.ts=Date.now();if(old!==n.t)relink(old,n.t);
+  if(editId===n.id)resetForm();
+  log('Edited note: '+n.t);saveNotes();return{ok:true}}
+ return{error:'Unknown tool'}}
+function relink(from,to){notes.forEach(x=>{if(!x.b.includes('[['+from+']]'))return;if(!before.has(x.id))before.set(x.id,JSON.parse(JSON.stringify(x)));x.b=x.b.split('[['+from+']]').join('[['+to+']]')})}
+function saveNotes(){nsave();renderN()}
+function offerUndo(changes){
+ const b=document.createElement('button');b.className='chip';b.style.alignSelf='flex-start';b.textContent='Undo note changes';
+ b.onclick=()=>{changes.forEach((was,id)=>{const i=notes.findIndex(n=>n.id===id);
+   if(!was){if(i>=0)notes.splice(i,1)}else{const back={...was,ts:Date.now()};if(i>=0)notes[i]=back;else notes.unshift(back)}});
+  resetForm();saveNotes();b.textContent='Undone';b.disabled=true};
+ box.appendChild(b);box.scrollTop=box.scrollHeight}
+const say=(t,c)=>{const d=document.createElement('div');d.className='msg '+c;d.textContent=t;box.appendChild(d);box.scrollTop=box.scrollHeight;return d};
+say('Hi, I’m NULL. I can help you brainstorm, plan and organize. What are we making today?','ai');
+async function ask(t){
+ t=t.trim();if(!t||busy)return;
+ $('#nullq').value='';say(t,'me');busy=true;$('#nullsend').disabled=true;
+ status.textContent='● THINKING';
+ const el=say('Thinking…','ai');
+ hist.push({role:'user',content:t});
+ before=new Map();
+  try{
+   const messages=hist.slice(-10);
+   let reply='';
+   for(let round=0;round<8&&!reply;round++){
+    const response=await fetch(API_ENDPOINT,{
+     method:'POST',
+     headers:{'Content-Type':'application/json'},
+     body:JSON.stringify({messages})
+    });
+    let data={};
+    try{data=await response.json()}catch(e){}
+    if(!response.ok)throw new Error(data.error||data.message||'The AI service returned an error ('+response.status+').');
+    const msg=data.message||{};
+    if(msg.tool_calls&&msg.tool_calls.length){
+     messages.push({role:'assistant',content:msg.content||'',tool_calls:msg.tool_calls});
+     for(const call of msg.tool_calls){let out;
+      try{out=runTool(call.function.name,JSON.parse(call.function.arguments||'{}')||{})}catch(e){out={error:'Could not do that'}}
+      messages.push({role:'tool',tool_call_id:call.id,content:JSON.stringify(out)})}
+    }else reply=msg.content||'No response received.';
+   }
+   if(!reply)reply='I stopped after several steps. Check your notes, then ask me again if something is missing.';
+  el.textContent=reply;
+  hist.push({role:'assistant',content:reply});
+  status.textContent='● CONNECTED';
+ }catch(e){
+  hist.pop();
+  el.textContent='NULL could not reach its shared AI service. Please try again shortly. ('+e.message+')';
+  el.style.color='#ff8585';
+  status.textContent='● CONNECTION ISSUE';
+ }finally{
+  busy=false;$('#nullsend').disabled=false;box.scrollTop=box.scrollHeight;
+  if(before.size)offerUndo(before);
+ }
+}
+$('#nullsend').onclick=()=>ask($('#nullq').value);
+$('#nullq').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();ask($('#nullq').value)}};
+$$('[data-np]').forEach(c=>c.onclick=()=>ask(c.dataset.np));
+})(); 
 // Language picker
 $('#lang').innerHTML=LANGS.map(l=>'<option value="'+l[0]+'">'+l[1]+'</option>').join('');
 $('#lang').value=LANG;
