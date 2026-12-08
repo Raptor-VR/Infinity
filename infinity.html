@@ -237,10 +237,10 @@ const songs=[];
 let liked=ld('liked',[]),played=ld('played',[]),cur=-1,pos=0,playing=false,mt=null,mtab='All';
 function renderM(){$('#chips2').innerHTML=['All','Liked','Recent'].map(c=>`<span class="chip ${c===mtab?'on':''}" data-m="${c}">${c}</span>`).join('');
 let list=songs.map((s,i)=>i);if(mtab==='Liked')list=list.filter(i=>liked.includes(i));if(mtab==='Recent')list=played.filter((v,i,a)=>a.indexOf(v)===i&&songs[v]);
-$('#tracks').innerHTML=list.map(i=>`<li class="item track ${i===cur?'on':''}" data-i="${i}"><span><b>${songs[i][0]}</b><br><span class="sub" style="margin:0">${songs[i][1]}</span></span><button class="x" data-l="${i}" aria-label="Like">${liked.includes(i)?'♥':'♡'}</button></li>`).join('')||'<p class="sub">Add your songs to get started.</p>';
+$('#tracks').innerHTML=list.map(i=>`<li class="item track ${i===cur?'on':''}" data-i="${i}"><span><b>${esc(songs[i][0])}</b><br><span class="sub" style="margin:0">${songs[i][1]}</span></span><button class="x" data-l="${i}" aria-label="Like">${liked.includes(i)?'♥':'♡'}</button></li>`).join('')||'<p class="sub">Add your songs to get started.</p>';
 $$('[data-m]').forEach(c=>c.onclick=()=>{mtab=c.dataset.m;renderM()});
 $$('.track').forEach(t=>t.onclick=e=>{if(e.target.dataset.l!==undefined)return;play(+t.dataset.i)});
-$$('[data-l]').forEach(b=>b.onclick=()=>{const i=+b.dataset.l;liked=liked.includes(i)?liked.filter(x=>x!==i):[...liked,i];sv('liked',liked);renderM()})}
+$$('#tracks [data-l]').forEach(b=>b.onclick=()=>{const i=+b.dataset.l;liked=liked.includes(i)?liked.filter(x=>x!==i):[...liked,i];sv('liked',liked);renderM()})}
 function play(i){cur=i;pos=0;playing=true;played.unshift(i);played=played.slice(0,10);sv('played',played);$('#np').textContent=songs[i][0]+' – '+songs[i][1];$('#pp').textContent='❚❚';clearInterval(mt);
 mt=setInterval(()=>{if(!playing)return;pos++;$('#prog').style.width=Math.min(100,pos/songs[cur][2]*100)+'%';if(pos>=songs[cur][2])play((cur+1)%songs.length)},1000);log('Played '+songs[i][0]);renderM()}
 $('#pp').onclick=()=>{if(cur<0)return play(0);playing=!playing;$('#pp').textContent=playing?'❚❚':'▶'};
@@ -331,9 +331,9 @@ drawG();gload();
 // Themes
 const acc=[['#8b5cf6','#3b82f6','#22d3ee'],['#ec4899','#8b5cf6','#f0abfc'],['#10b981','#06b6d4','#a7f3d0'],['#f59e0b','#ef4444','#fde68a']];
 let th=ld('theme',{a:0,bg:'',lay:''});
-function applyT(){const a=acc[th.a],r=document.documentElement.style;r.setProperty('--a1',a[0]);r.setProperty('--a2',a[1]);r.setProperty('--a3',a[2]);document.body.className=(th.bg+' '+th.lay).trim();
+function applyT(){if(!acc[th.a])th.a=0;const a=acc[th.a],r=document.documentElement.style;r.setProperty('--a1',a[0]);r.setProperty('--a2',a[1]);r.setProperty('--a3',a[2]);document.body.className=(th.bg+' '+th.lay).trim();
 $('#sws').innerHTML=acc.map((a,i)=>`<span class="sw ${i===th.a?'on':''}" data-a="${i}" style="background:linear-gradient(135deg,${a[0]},${a[2]})"></span>`).join('');
-$$('[data-a]').forEach(s=>s.onclick=()=>{th.a=+s.dataset.a;sv('theme',th);applyT()});
+$$('#sws [data-a]').forEach(s=>s.onclick=()=>{th.a=+s.dataset.a;sv('theme',th);applyT()});
 $$('[data-bg]').forEach(c=>{c.classList.toggle('on',c.dataset.bg===th.bg);c.onclick=()=>{th.bg=c.dataset.bg;sv('theme',th);applyT()}});
 $$('[data-lay]').forEach(c=>{c.classList.toggle('on',c.dataset.lay===th.lay);c.onclick=()=>{th.lay=c.dataset.lay;sv('theme',th);applyT()}})}
 applyT();
