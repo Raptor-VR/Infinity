@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Infinity – Your Digital World</title>
-<meta name="claude:search" content="Infinity is a dark, interactive hub with a customizable dashboard, discover feed, notes workspace, a browser game, a music player, theme customization and a brainstorming assistant. It looks like a modern SaaS dashboard with a compact sidebar, purple, blue and cyan accents. Similar to a personal start page or startpage-style homepage.">
+<meta name="claude:search" content="Infinity is a dark, interactive hub with a customizable dashboard, notes workspace, a music player, a gallery, theme customization and links to AI assistants. It looks like a modern SaaS dashboard with a compact sidebar, purple, blue and cyan accents. Similar to a personal start page or startpage-style homepage.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
 :root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
@@ -11,7 +11,7 @@
 *{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh;
 background-image:radial-gradient(900px 500px at 85% -10%,color-mix(in srgb,var(--a1) 25%,transparent),transparent),radial-gradient(700px 400px at -5% 110%,color-mix(in srgb,var(--a3) 14%,transparent),transparent);background-attachment:fixed}
-body.flat{background-image:none}body.aurora{background-image:linear-gradient(135deg,#05060f,#0a1030 50%,#150a33)}
+body.flat{background-image:none;background-color:color-mix(in srgb,var(--a1) 22%,#05060f)}body.aurora{background-image:linear-gradient(135deg,#05060f 5%,color-mix(in srgb,var(--a2) 30%,#05060f) 50%,color-mix(in srgb,var(--a1) 45%,#05060f))}
 nav{position:fixed;left:0;top:env(safe-area-inset-top,0px);bottom:0;width:76px;background:color-mix(in srgb,var(--panel) 90%,transparent);backdrop-filter:blur(12px);border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 0;z-index:5}
 .logo{font-size:28px;background:linear-gradient(135deg,var(--a1),var(--a3));-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:12px;font-weight:700}
 nav button{width:50px;height:50px;border:0;border-radius:16px;background:none;color:var(--muted);cursor:pointer;font-size:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;transition:.25s}
@@ -97,7 +97,7 @@ li.item{padding:13px 8px;border-radius:12px}li.item:hover{background:color-mix(i
 .ico{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;font-size:22px;margin-bottom:14px;background:linear-gradient(135deg,color-mix(in srgb,var(--a1) 40%,transparent),color-mix(in srgb,var(--a3) 28%,transparent))}
 #arena{border-radius:28px;background-image:radial-gradient(color-mix(in srgb,var(--a2) 25%,transparent) 1px,transparent 1px);background-size:26px 26px;background-color:var(--panel)}
 #music .card:nth-of-type(1){background:linear-gradient(135deg,color-mix(in srgb,var(--a1) 45%,var(--panel)),var(--panel))}
-.msg{border-radius:20px}.sw{width:48px;height:48px;box-shadow:0 6px 16px rgba(0,0,0,.4)}
+.msg{border-radius:20px}.sw{display:inline-block;flex:none;width:48px;height:48px;box-shadow:0 6px 16px rgba(0,0,0,.4)}
 @media(max-width:700px){
 nav{left:8px;width:54px;border-radius:22px;padding:12px 0;top:calc(8px + env(safe-area-inset-top,0px));bottom:calc(8px + env(safe-area-inset-bottom,0px))}
 nav button{width:42px;height:42px;border-radius:14px}
@@ -110,7 +110,6 @@ section>h1{font-size:26px}.hero{padding:26px 20px;border-radius:26px}.hero h1{fo
 <nav id="nav"></nav>
 <main>
 <div id="gs"><input id="gsq" placeholder="Search notes, songs, settings… (press /)" autocomplete="off"><div id="gres"></div></div>
-<div id="gans" class="card" style="display:none;margin-bottom:20px;max-width:760px"></div>
 <section id="home" class="on">
 <div class="hero"><h1 id="hi">Welcome back</h1><p class="sub">Your world, your way. Everything lives here.</p></div>
 <div class="grid bento">
@@ -157,13 +156,10 @@ section>h1{font-size:26px}.hero{padding:26px 20px;border-radius:26px}.hero h1{fo
 <div id="gal"></div></section>
 
 <section id="themes"><h1>Customization</h1><p class="sub">Make it yours. Changes save automatically.</p>
-<div class="card" style="margin-bottom:14px"><h2>Accent</h2><div id="sws"></div></div>
+<div class="card" style="margin-bottom:14px"><h2>Accent</h2><div id="sws" style="display:flex;flex-wrap:wrap;gap:10px"></div></div>
 <div class="card" style="margin-bottom:14px"><h2>Background</h2><span class="chip" data-bg="">Nebula</span><span class="chip" data-bg="aurora">Aurora</span><span class="chip" data-bg="flat">Solid</span></div>
 <div class="card"><h2>Layout</h2><span class="chip" data-lay="">Comfortable</span><span class="chip" data-lay="compact">Compact</span></div></section>
 
-<section id="ai"><h1>NULL</h1><p class="sub">Ask me to brainstorm, plan or organize, or continue in ChatGPT.</p>
-<div class="card"><div id="chat"></div><div class="row"><input id="q" placeholder="Try: ideas for a podcast, or: plan my week"><button class="btn" id="send">Send</button><a class="btn ghost" id="gpt" href="https://chatgpt.com/" target="_blank" rel="noopener" style="text-decoration:none">Ask ChatGPT ↗</a></div>
-<div style="margin-top:10px"><span class="chip" data-p="Give me project ideas">Project ideas</span><span class="chip" data-p="Plan my week">Plan my week</span><span class="chip" data-p="Help me organize my notes">Organize notes</span></div></div></section>
 </main>
 <div id="lb"><img id="lbi" alt=""><div id="lbc" class="sub" style="margin:0"></div><div class="row"><button class="btn ghost" id="lbp">‹</button><button class="btn ghost" id="lbx">Close</button><button class="btn ghost" id="lbn">›</button></div></div>
 <script>
@@ -171,16 +167,17 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const ld=(k,d)=>{try{const v=localStorage.getItem('inf_'+k);return v?JSON.parse(v):d}catch(e){return d}};
 const sv=(k,v)=>{try{localStorage.setItem('inf_'+k,JSON.stringify(v))}catch(e){}};
 const esc=s=>{const d=document.createElement('div');d.textContent=s;return d.innerHTML};
-const tabs=[['home','⌂','Home'],['work','✎','Notes'],['music','♫','Music'],['gallery','▣','Gallery'],['foundx','✦','Found-X'],['themes','◐','Style'],['ai','✧','NULL']];
+const tabs=[['home','⌂','Home'],['work','✎','Notes'],['music','♫','Music'],['gallery','▣','Gallery'],['foundx','✦','Found-X'],['themes','◐','Style']];
 $('#nav').innerHTML='<div class="logo">∞</div>'+tabs.map(t=>`<button data-t="${t[0]}" title="${t[2]}">${t[1]}<small>${t[2]}</small></button>`).join('');
 let recent=ld('recent',['Welcome to Infinity']);
 function log(m){recent.unshift(m);recent=recent.slice(0,6);sv('recent',recent);renderHome()}
 function go(id){$$('section').forEach(s=>s.classList.toggle('on',s.id===id));$$('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===id))}
 $$('nav button').forEach(b=>b.onclick=()=>go(b.dataset.t));go('home');
 // Home
-const shortcuts=[['Write a note','work'],['Listen','music'],['Ask NULL','ai']];
+const aiLinks=[['ChatGPT','https://chatgpt.com/'],['Claude','https://claude.ai/']];
+const shortcuts=[['Write a note','work'],['Listen','music']];
 $('#short').innerHTML=shortcuts.map(s=>`<span class="chip" data-g="${s[1]}">${s[0]}</span>`).join('');
-$('#short').insertAdjacentHTML('beforeend','<a class="chip on" href="https://the-foundation.official-minecrafters-guide.workers.dev/" target="_blank" rel="noopener" style="text-decoration:none">Foundation X ↗</a>');
+$('#short').insertAdjacentHTML('beforeend',aiLinks.map(l=>`<a class="chip" href="${l[1]}" target="_blank" rel="noopener" style="text-decoration:none">${l[0]} ↗</a>`).join(''));
 $$('[data-g]').forEach(c=>c.onclick=()=>go(c.dataset.g));
 function tick(){const d=new Date();$('#clock').textContent=d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});$('#date').textContent=d.toLocaleDateString([],{weekday:'long',month:'long',day:'numeric'});
 const h=d.getHours();$('#hi').textContent=(h<12?'Good morning':h<18?'Good afternoon':'Good evening')+' ✦'}
@@ -282,17 +279,17 @@ $('#pp').onclick=()=>{if(!songs.length){$('#np').textContent='Add a song first';
 if(!ld('nobuiltin',0)){liked=[];played=[];sv('liked',liked);sv('played',played);sv('nobuiltin',1)}
 loadF();
 // Site-wide search
-const pgs=[['home','Home','dashboard clock recent shortcuts'],['work','Notes','workspace notes ideas write'],['music','Music','songs player playlist audio upload'],['gallery','Gallery','images photos pictures wallpapers upload'],['foundx','Foundation-X','game vr quest raptorvr survival exploration island'],['themes','Style','customization theme color background layout'],['ai','NULL','ai assistant chat ask brainstorm help claude chatgpt']];
+const pgs=[['home','Home','dashboard clock recent shortcuts'],['work','Notes','workspace notes ideas write'],['music','Music','songs player playlist audio upload'],['gallery','Gallery','images photos pictures wallpapers upload'],['foundx','Foundation-X','game vr quest raptorvr survival exploration island'],['themes','Style','customization theme color background layout']];
 const gq=$('#gsq'),gr=$('#gres');let gout=[];
 function gsearch(){const q=gq.value.trim().toLowerCase();if(!q){gr.style.display='none';return}const out=[];
 pgs.forEach(p=>{if((p[1]+' '+p[2]).toLowerCase().includes(q))out.push({k:'Page',t:p[1],s:'Open this page',f:()=>go(p[0])})});
 notes.forEach(n=>{if((n.t+' '+n.b+' '+n.tags.join(' ')).toLowerCase().includes(q)){const i=n.b.toLowerCase().indexOf(q);out.push({k:'Note',t:n.t,s:i>=0?n.b.slice(Math.max(0,i-20),i+60).replace(/\s+/g,' '):n.tags.map(t=>'#'+t).join(' '),f:()=>{nq='';ntag='';$('#nsearch').value='';nfocus=n.id;go('work');renderN()}})}});
 songs.forEach((s,i)=>{if((s[0]+' '+s[1]).toLowerCase().includes(q))out.push({k:'Song',t:s[0],s:'Tap to play',f:()=>{go('music');play(i)}})});
-['Purple','Pink','Green','Orange'].forEach((n,i)=>{if(('accent color theme '+n).toLowerCase().includes(q))out.push({k:'Setting',t:n+' accent',s:'Apply this color',f:()=>{th.a=i;sv('theme',th);applyT();go('themes')}})});
+['Purple','Pink','Green','Orange','Red','Blue','Teal','Gold','Lime','Magenta','Sunset','Silver'].forEach((n,i)=>{if(('accent color theme '+n).toLowerCase().includes(q))out.push({k:'Setting',t:n+' accent',s:'Apply this color',f:()=>{th.a=i;sv('theme',th);applyT();go('themes')}})});
 [['Nebula',''],['Aurora','aurora'],['Solid','flat']].forEach(b=>{if(('background '+b[0]).toLowerCase().includes(q))out.push({k:'Setting',t:b[0]+' background',s:'Apply this background',f:()=>{th.bg=b[1];sv('theme',th);applyT();go('themes')}})});
 gal.forEach((g,i)=>{if(g.name.toLowerCase().includes(q))out.push({k:'Image',t:g.name,s:'Open in Gallery',f:()=>{go('gallery');gcur=i;showLb()}})});
 recent.forEach(r=>{if(r.toLowerCase().includes(q))out.push({k:'Activity',t:r,s:'Recent activity',f:()=>go('home')})});
-const sq=gq.value.trim();gout=out.slice(0,10).concat([{k:'Web',t:'Search Wikipedia for “'+sq+'”',s:'Results shown here',f:()=>wikiSearch(sq)}]);
+gout=out.slice(0,10);
 gr.innerHTML=gout.map((o,i)=>(o.u?'<a class="gi" href="'+o.u+'" target="_blank" rel="noopener" style="text-decoration:none;color:inherit" data-i="'+i+'">':'<div class="gi" data-i="'+i+'">')+'<span class="tag">'+o.k+'</span><b>'+esc(o.t)+'</b><span class="sub">'+esc(o.s)+'</span>'+(o.u?'</a>':'</div>')).join('')||'<div class="gi sub">No results for \u201c'+esc(gq.value)+'\u201d</div>';gr.style.display='block'}
 function gpick(i){const o=gout[i];if(!o)return;gr.style.display='none';gq.value='';gq.blur();o.f()}
 gq.oninput=gsearch;gq.onfocus=gsearch;
@@ -300,18 +297,6 @@ gq.onkeydown=e=>{if(e.key==='Enter')gpick(0);if(e.key==='Escape'){gr.style.displ
 gr.onclick=e=>{const d=e.target.closest('[data-i]');if(d)gpick(+d.dataset.i)};
 document.addEventListener('click',e=>{if(!e.target.closest('#gs'))gr.style.display='none'});
 document.addEventListener('keydown',e=>{if(e.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();gq.focus()}});
-async function wikiSearch(q){const p=$('#gans');p.style.display='block';p.innerHTML='';
-const h=document.createElement('div');h.className='row';h.style.justifyContent='space-between';h.innerHTML='<h2 style="margin:0">Wikipedia results</h2><button class="x" aria-label="Close">✕</button>';
-const b=document.createElement('div');b.style.marginTop='12px';b.textContent='Searching…';
-const link=(t,u)=>{const a=document.createElement('a');a.className='wl';a.href=u;a.target='_blank';a.rel='noopener';a.textContent=t;return a};
-const g=link('Search Google instead ↗','https://www.google.com/search?q='+encodeURIComponent(q));g.style.cssText='display:inline-block;margin-top:12px;font-size:13px';
-h.querySelector('button').onclick=()=>{p.style.display='none'};p.append(h,b,g);
-try{const r=await fetch('https://en.wikipedia.org/w/api.php?action=query&list=search&srlimit=5&format=json&origin=*&srsearch='+encodeURIComponent(q));if(!r.ok)throw 0;
-const list=(await r.json()).query.search;b.textContent=list.length?'':'Nothing found. Try the Google link below.';
-list.forEach(x=>{const d=document.createElement('div');d.style.marginBottom='12px';const t=document.createElement('p');t.className='sub';t.style.cssText='margin:4px 0 0;font-size:13px';
-t.textContent=new DOMParser().parseFromString(x.snippet,'text/html').body.textContent+'…';
-d.append(link(x.title,'https://en.wikipedia.org/?curid='+x.pageid),t);b.append(d)})}
-catch(e){b.textContent='Could not reach Wikipedia. Try the Google link below.'}}
 // Gallery (images are stored in this browser)
 let gal=[],gcur=0,garm=null;
 function gdb(){return new Promise((res,rej)=>{try{const r=indexedDB.open('infinity_gallery',1);r.onupgradeneeded=()=>r.result.createObjectStore('i',{keyPath:'id',autoIncrement:true});r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}})}
@@ -333,42 +318,14 @@ $('#gf').onchange=async e=>{for(const f of e.target.files){let id=Date.now()+Mat
 $('#gclr').onclick=async()=>{gal.forEach(g=>URL.revokeObjectURL(g.url));gal=[];try{const d=await gdb();d.transaction('i','readwrite').objectStore('i').clear()}catch(e){}drawG()};
 drawG();gload();
 // Themes
-const acc=[['#8b5cf6','#3b82f6','#22d3ee'],['#ec4899','#8b5cf6','#f0abfc'],['#10b981','#06b6d4','#a7f3d0'],['#f59e0b','#ef4444','#fde68a']];
+const acc=[['#8b5cf6','#3b82f6','#22d3ee'],['#ec4899','#8b5cf6','#f0abfc'],['#10b981','#06b6d4','#a7f3d0'],['#f59e0b','#ef4444','#fde68a'],['#ef4444','#be123c','#fca5a5'],['#2563eb','#1d4ed8','#60a5fa'],['#0d9488','#0369a1','#2dd4bf'],['#ca8a04','#c2410c','#facc15'],['#65a30d','#15803d','#a3e635'],['#c026d3','#7e22ce','#e879f9'],['#e11d48','#ea580c','#fb923c'],['#64748b','#475569','#cbd5e1']];
 let th=ld('theme',{a:0,bg:'',lay:''});
 function applyT(){if(!acc[th.a])th.a=0;const a=acc[th.a],r=document.documentElement.style;r.setProperty('--a1',a[0]);r.setProperty('--a2',a[1]);r.setProperty('--a3',a[2]);document.body.className=(th.bg+' '+th.lay).trim();
-$('#sws').innerHTML=acc.map((a,i)=>`<span class="sw ${i===th.a?'on':''}" data-a="${i}" style="background:linear-gradient(135deg,${a[0]},${a[2]})"></span>`).join('');
+$('#sws').innerHTML=acc.map((a,i)=>`<span class="sw ${i===th.a?'on':''}" data-a="${i}" style="margin:0;background:linear-gradient(135deg,${a[0]},${a[2]})"></span>`).join('');
 $$('#sws [data-a]').forEach(s=>s.onclick=()=>{th.a=+s.dataset.a;sv('theme',th);applyT()});
 $$('[data-bg]').forEach(c=>{c.classList.toggle('on',c.dataset.bg===th.bg);c.onclick=()=>{th.bg=c.dataset.bg;sv('theme',th);applyT()}});
 $$('[data-lay]').forEach(c=>{c.classList.toggle('on',c.dataset.lay===th.lay);c.onclick=()=>{th.lay=c.dataset.lay;sv('theme',th);applyT()}})}
 applyT();
-// AI (local helper)
-const rep={idea:'Here are a few ideas to start:\n• A tiny habit tracker with streaks\n• A personal “digital garden” of linked notes\n• A browser game with daily challenges\nWant me to turn one into a plan?',plan:'A simple week:\n• Mon: define 3 goals\n• Tue–Thu: deep work, 2 focused blocks a day\n• Fri: review and save notes\n• Weekend: play, explore, rest.',note:'Try this: group notes by project, give each a one-line summary title, and archive anything older than a month.'};
-function say(t,c){const d=document.createElement('div');d.className='msg '+c;d.textContent=t;$('#chat').appendChild(d);$('#chat').scrollTop=1e5}
-say('Hi, I’m NULL. I can help you brainstorm, plan and organize. What are we making today?','ai');
-function ask(t){if(!t.trim())return;say(t,'me');const l=t.toLowerCase();
-const r=/idea|project|brainstorm|podcast|app/.test(l)?rep.idea:/plan|week|schedule/.test(l)?rep.plan:/note|organi/.test(l)?rep.note:'Tell me more. What is the goal, and who is it for? I can break it into small steps.';
-setTimeout(()=>say(r,'ai'),450);$('#q').value=''}
-$('#send').onclick=()=>ask($('#q').value);$('#q').onkeydown=e=>{if(e.key==='Enter')ask($('#q').value)};
-$('#gpt').onclick=()=>{const t=$('#q').value.trim();$('#gpt').href='https://chatgpt.com/'+(t?'?q='+encodeURIComponent(t):'')};
-// Real AI chat via Claude (falls back to the quick helper if unavailable)
-let hist=[],smp,busy=false;
-// Paste your Cloudflare Worker address between the quotes to turn on real AI replies
-const NULL_URL='https://idk.loganb201045.workers.dev';
-async function getS(){if(smp!==undefined)return smp;
-if(NULL_URL){smp=async messages=>{const r=await fetch(NULL_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages})});
-if(!r.ok)throw{code:r.status===429?'rate_limited':'failed'};const d=await r.json();if(!d.text)throw{code:'failed'};return{text:d.text}};return smp}
-try{smp=window.claude&&claude.use?await claude.use('sample'):null}catch(e){smp=null}return smp}
-function localAns(t){const l=t.toLowerCase();return /idea|project|brainstorm|podcast|app/.test(l)?rep.idea:/plan|week|schedule/.test(l)?rep.plan:/note|organi/.test(l)?rep.note:'Tell me more. What is the goal, and who is it for? I can break it into small steps.'}
-async function ask(t){t=t.trim();if(!t||busy)return;$('#q').value='';say(t,'me');busy=true;
-const s=await getS();if(!s){say(localAns(t),'ai');busy=false;return}
-hist.push({role:'user',content:t});
-const el=document.createElement('div');el.className='msg ai';el.textContent='Thinking…';$('#chat').appendChild(el);$('#chat').scrollTop=1e5;
-const ctx='You are NULL, the assistant inside Infinity, a personal hub app with notes, music and customization. Help the user brainstorm, organize and create. Be concise and friendly. Reply in plain text with no markdown.';
-let msgs=hist.slice(-10).map(m=>({role:m.role,content:m.content}));if(msgs[0].role==='assistant')msgs.shift();msgs[0].content=ctx+'\n\n'+msgs[0].content;
-try{const r=await s(msgs,{cache:false,onText:({text})=>{el.textContent=text;$('#chat').scrollTop=1e5}});el.textContent=r.text;hist.push({role:'assistant',content:r.text})}
-catch(e){hist.pop();el.textContent=e&&e.code==='rate_limited'?'Too many requests right now. Try again in a moment.':'I could not reach the AI, so here is a quick built-in tip instead.\n\n'+localAns(t)}
-finally{busy=false;$('#chat').scrollTop=1e5}}
-$$('[data-p]').forEach(c=>c.onclick=()=>ask(c.dataset.p));
 renderHome();
 </script>
 </body>
