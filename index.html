@@ -117,10 +117,13 @@ section>h1{font-size:26px}.hero{padding:26px 20px;border-radius:26px}.hero h1{fo
 <div class="card"><h2>Workspace</h2><div class="big" id="ncount">0</div><div class="sub" style="margin:0">notes saved</div></div>
 <div class="card"><h2>Shortcuts</h2><div style="display:flex;flex-wrap:wrap" id="short"></div></div>
 </div>
+<h2 style="margin-top:26px">Account</h2><div class="card"><p class="sub" id="awho" style="margin:0 0 12px"></p>
+<form id="aform" class="row" style="flex-wrap:wrap;display:none"><input id="aemail" type="email" placeholder="Email" autocomplete="username" required style="min-width:180px"><input id="apass" type="password" placeholder="Password" autocomplete="current-password" required style="min-width:180px"><button class="btn">Sign in</button></form>
+<button class="btn ghost" id="asignout" style="display:none">Sign out</button><p class="sub" id="astat" style="margin:10px 0 0;font-size:13px"></p></div>
 <h2 style="margin-top:26px">Recent activity</h2><div class="card"><ul id="recent"></ul></div>
 </section>
 
-<section id="work"><h1>Workspace</h1><p class="sub">Write, edit, tag and link your notes. Type [[Note title]] inside a note to link it to another note. Saved in this browser.</p>
+<section id="work"><h1>Workspace</h1><p class="sub">Write, edit, tag and link your notes. Type [[Note title]] inside a note to link it to another note. Sign in on Home to sync them across devices.</p>
 <div class="card" style="margin-bottom:14px"><input id="ntitle" placeholder="Title"><textarea id="nbody" rows="4" placeholder="Write something… use [[Title]] to link notes" style="margin:10px 0"></textarea>
 <div class="row" style="flex-wrap:wrap;margin-bottom:12px"><input id="ntg" placeholder="Tags, comma separated" style="min-width:160px"><select id="nlink"></select></div>
 <div class="row" style="flex-wrap:wrap"><div id="ncols"></div><button class="btn" id="nadd">Save note</button><button class="btn ghost" id="ncancel" style="display:none">Cancel</button></div></div>
@@ -162,7 +165,11 @@ section>h1{font-size:26px}.hero{padding:26px 20px;border-radius:26px}.hero h1{fo
 
 </main>
 <div id="lb"><img id="lbi" alt=""><div id="lbc" class="sub" style="margin:0"></div><div class="row"><button class="btn ghost" id="lbp">‹</button><button class="btn ghost" id="lbx">Close</button><button class="btn ghost" id="lbn">›</button></div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+// ---- Paste your two Supabase values between the quotes ----
+const SUPABASE_URL='https://cwmgnbsyjbhbuaymyczv.supabase.co';
+const SUPABASE_KEY='sb_publishable_CPT3yyNqjDSTkrY9qWnW0A_SRzarZHI';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const ld=(k,d)=>{try{const v=localStorage.getItem('inf_'+k);return v?JSON.parse(v):d}catch(e){return d}};
 const sv=(k,v)=>{try{localStorage.setItem('inf_'+k,JSON.stringify(v))}catch(e){}};
@@ -194,7 +201,7 @@ renderD();
 let notes=ld('notes',[]).map((n,i)=>({id:n.id||Date.now()+i,t:n.t,b:n.b,tags:n.tags||[],pin:!!n.pin,col:n.col||0,ts:n.ts||Date.now()}));
 let editId=null,nq='',ntag='',nfocus=null,armed=null,ncol=0;
 const NC=['transparent','#8b5cf6','#3b82f6','#22d3ee','#ec4899'];
-const nsave=()=>{sv('notes',notes);renderHome()};
+const nsave=()=>{sv('notes',notes);renderHome();cloudSoon()};
 const findT=t=>notes.find(n=>n.t.toLowerCase()===t.trim().toLowerCase());
 const back=n=>notes.filter(x=>x.id!==n.id&&x.b.toLowerCase().includes('[['+n.t.toLowerCase()+']]'));
 function nbody(n){return n.b.split(/(\[\[[^\]]+\]\])/).map(p=>{const m=/^\[\[([^\]]+)\]\]$/.exec(p);if(!m)return esc(p);return '<a class="wl '+(findT(m[1])?'':'ghost')+'" data-l="'+encodeURIComponent(m[1])+'">'+esc(m[1])+'</a>'}).join('')}
@@ -225,7 +232,7 @@ $('#nsearch').oninput=e=>{nq=e.target.value;renderN()};
 $('#ncancel').onclick=resetForm;
 $('#nlink').onchange=e=>{const n=notes.find(x=>x.id==e.target.value);if(!n)return;const ta=$('#nbody'),p=ta.selectionStart==null?ta.value.length:ta.selectionStart;ta.value=ta.value.slice(0,p)+'[['+n.t+']]'+ta.value.slice(p);ta.focus();e.target.value=''};
 $('#nadd').onclick=()=>{const t=$('#ntitle').value.trim()||'Untitled',b=$('#nbody').value.trim(),tg=$('#ntg').value.split(',').map(s=>s.trim().replace(/^#/,'')).filter(Boolean);if(!b&&t==='Untitled')return;
-if(editId){const n=notes.find(x=>x.id===editId);if(n){const old=n.t;n.t=t;n.b=b;n.tags=tg;n.col=ncol;n.ts=Date.now();if(old!==t)notes.forEach(x=>{x.b=x.b.split('[['+old+']]').join('[['+t+']]')})}log('Edited note: '+t)}
+if(editId&&notes.some(x=>x.id===editId)){const n=notes.find(x=>x.id===editId);if(n){const old=n.t;n.t=t;n.b=b;n.tags=tg;n.col=ncol;n.ts=Date.now();if(old!==t)notes.forEach(x=>{x.b=x.b.split('[['+old+']]').join('[['+t+']]')})}log('Edited note: '+t)}
 else{notes.unshift({id:Date.now(),t,b,tags:tg,pin:false,col:ncol,ts:Date.now()});log('Saved note: '+t)}
 resetForm();nsave();renderN()};
 drawCols();renderN();
@@ -327,6 +334,77 @@ $$('[data-bg]').forEach(c=>{c.classList.toggle('on',c.dataset.bg===th.bg);c.oncl
 $$('[data-lay]').forEach(c=>{c.classList.toggle('on',c.dataset.lay===th.lay);c.onclick=()=>{th.lay=c.dataset.lay;sv('theme',th);applyT()}})}
 applyT();
 renderHome();
+// Sign in and sync (notes and music) using Supabase
+let sb=null,user=null,timer=null,queue=Promise.resolve();
+const status=t=>{$('#astat').textContent=t};
+const key=n=>n?JSON.stringify([n.t,n.b,n.tags,n.pin,n.col,n.ts]):'';
+const ok=r=>{if(r.error)throw r.error;return r.data};
+function run(job){queue=queue.then(async()=>{if(!user)return;status('Syncing…');await job();status('Synced ✓')}).catch(e=>status('Sync failed: '+(e.message||'check your connection')));return queue}
+function cloudSoon(){if(!user)return;clearTimeout(timer);timer=setTimeout(()=>run(noteSync),800)}
+async function noteSync(){
+  const data=ok(await sb.from('notes').select('id,data')),base=ld('base',{});
+  const remote=new Map(data.map(r=>[+r.id,r.data])),local=new Map(notes.map(n=>[n.id,n]));
+  const merged=[],up=[],del=[],next={};
+  for(const id of new Set([...remote.keys(),...local.keys(),...Object.keys(base).map(Number)])){
+    const l=local.get(id),r=remote.get(id),mine=key(l)!==(base[id]||''),n=mine?l:r;
+    if(n){merged.push(n);next[id]=key(n)}
+    if(mine&&key(l)!==key(r)){if(l)up.push({user_id:user.id,id,data:l});else del.push(id)}
+  }
+  notes=merged;sv('notes',notes);renderHome();renderN();
+  if(up.length)ok(await sb.from('notes').upsert(up,{onConflict:'user_id,id'}));
+  if(del.length)ok(await sb.from('notes').delete().in('id',del));
+  sv('base',next);
+}
+function localSongs(){return idb().then(d=>new Promise((res,rej)=>{const out=[],q=d.transaction('f').objectStore('f').openCursor();q.onsuccess=()=>{const c=q.result;if(!c)return res(out);out.push({k:c.key,...c.value});c.continue()};q.onerror=()=>rej(q.error)}))}
+async function songSync(){
+  const left=[];let problem=null;
+  for(const f of await localSongs()){
+    const ext=(/\.[a-z0-9]+$/i.exec(f.name)||[''])[0],path=user.id+'/'+Date.now()+'-'+Math.random().toString(36).slice(2,8)+ext;
+    try{ok(await sb.storage.from('music').upload(path,f.blob,{contentType:f.blob.type||'audio/mpeg'}));
+      const r=await sb.from('songs').insert({path,name:f.name});if(r.error){await sb.storage.from('music').remove([path]);throw r.error}
+      (await idb()).transaction('f','readwrite').objectStore('f').delete(f.k)}
+    catch(e){problem=e;left.push(f)}
+  }
+  const rows=ok(await sb.from('songs').select('path,name').order('path'));
+  const urls=rows.length?ok(await sb.storage.from('music').createSignedUrls(rows.map(r=>r.path),86400)):[];
+  songs.splice(0);
+  rows.forEach((r,i)=>songs.push([r.name.replace(/\.[^.]+$/,''),'My music',0,urls[i].signedUrl]));
+  left.forEach(f=>addS(f.name,f.blob));renderM();
+  if(problem)throw new Error(left.length+' song(s) did not upload: '+problem.message);
+}
+function syncAll(){run(noteSync);return run(songSync)}
+function drawAccount(){$('#aform').style.display=sb&&!user?'flex':'none';$('#asignout').style.display=user?'':'none';
+  $('#awho').textContent=!sb?'Sign-in is not set up yet.':user?'Signed in as '+user.email:'Sign in to see your notes and music on any device.'}
+function setUser(u){
+  if((u&&u.id)===(user&&user.id))return;
+  user=u;drawAccount();status('');
+  if(!u)return;
+  if(ld('owner',u.id)!==u.id){notes=[];sv('notes',notes);sv('base',{});renderN();renderHome()}
+  sv('owner',u.id);syncAll();
+}
+if(SUPABASE_URL&&SUPABASE_KEY&&window.supabase){
+  sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+  sb.auth.onAuthStateChange((e,s)=>setTimeout(()=>setUser(s?s.user:null),0));
+  window.addEventListener('focus',()=>{if(!user)return;run(noteSync);if(!playing)run(songSync)});
+}
+$('#aform').onsubmit=async e=>{e.preventDefault();status('Signing in…');
+  const {error}=await sb.auth.signInWithPassword({email:$('#aemail').value.trim(),password:$('#apass').value});
+  status(error?error.message:'');if(!error)$('#apass').value=''};
+$('#asignout').onclick=async()=>{
+  let saved=true;await (queue=queue.then(noteSync).catch(()=>{saved=false}));
+  if(!saved){status('Could not save your latest changes, so you are still signed in. Check your connection.');return}
+  await sb.auth.signOut({scope:'local'});setUser(null);
+  notes=[];sv('notes',notes);sv('base',{});sv('owner',null);recent=['Signed out'];sv('recent',recent);
+  au.pause();au.removeAttribute('src');songs.splice(0);cur=-1;playing=false;$('#np').textContent='Pick a track';$('#pp').textContent='▶';$('#prog').style.width='0';
+  resetForm();renderN();renderM();renderHome();loadF()};
+const clearHere=$('#mclr').onclick;
+$('#mclr').onclick=async()=>{
+  if(user){if(!confirm('Delete all your songs from your account, on every device?'))return;
+    await run(async()=>{const rows=ok(await sb.from('songs').select('path'));if(!rows.length)return;const p=rows.map(r=>r.path);ok(await sb.storage.from('music').remove(p));ok(await sb.from('songs').delete().in('path',p))})}
+  await clearHere()};
+const addHere=$('#mf').onchange;
+$('#mf').onchange=async e=>{await addHere(e);if(user)run(songSync)};
+drawAccount();
 </script>
 </body>
 </html>
