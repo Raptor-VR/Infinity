@@ -161,7 +161,7 @@ section>h1{font-size:26px}.hero{padding:26px 20px;border-radius:26px}.hero h1{fo
 <div class="card" style="margin-bottom:14px"><h2>Background</h2><span class="chip" data-bg="">Nebula</span><span class="chip" data-bg="aurora">Aurora</span><span class="chip" data-bg="flat">Solid</span></div>
 <div class="card"><h2>Layout</h2><span class="chip" data-lay="">Comfortable</span><span class="chip" data-lay="compact">Compact</span></div></section>
 
-<section id="ai"><h1>NULL</h1><p class="sub">Ask me to brainstorm, plan or organize. Powered by Claude, with a button to continue in ChatGPT.</p>
+<section id="ai"><h1>NULL</h1><p class="sub">Ask me to brainstorm, plan or organize, or continue in ChatGPT.</p>
 <div class="card"><div id="chat"></div><div class="row"><input id="q" placeholder="Try: ideas for a podcast, or: plan my week"><button class="btn" id="send">Send</button><a class="btn ghost" id="gpt" href="https://chatgpt.com/" target="_blank" rel="noopener" style="text-decoration:none">Ask ChatGPT ↗</a></div>
 <div style="margin-top:10px"><span class="chip" data-p="Give me project ideas">Project ideas</span><span class="chip" data-p="Plan my week">Plan my week</span><span class="chip" data-p="Help me organize my notes">Organize notes</span></div></div></section>
 </main>
@@ -292,7 +292,7 @@ songs.forEach((s,i)=>{if((s[0]+' '+s[1]).toLowerCase().includes(q))out.push({k:'
 [['Nebula',''],['Aurora','aurora'],['Solid','flat']].forEach(b=>{if(('background '+b[0]).toLowerCase().includes(q))out.push({k:'Setting',t:b[0]+' background',s:'Apply this background',f:()=>{th.bg=b[1];sv('theme',th);applyT();go('themes')}})});
 gal.forEach((g,i)=>{if(g.name.toLowerCase().includes(q))out.push({k:'Image',t:g.name,s:'Open in Gallery',f:()=>{go('gallery');gcur=i;showLb()}})});
 recent.forEach(r=>{if(r.toLowerCase().includes(q))out.push({k:'Activity',t:r,s:'Recent activity',f:()=>go('home')})});
-const sq=gq.value.trim();gout=out.slice(0,10).concat([{k:'Web',t:'Search the web for “'+sq+'”',s:'Answer shown here',f:()=>aiSearch(sq)}]);
+const sq=gq.value.trim();gout=out.slice(0,10).concat([{k:'Web',t:'Search Wikipedia for “'+sq+'”',s:'Results shown here',f:()=>wikiSearch(sq)}]);
 gr.innerHTML=gout.map((o,i)=>(o.u?'<a class="gi" href="'+o.u+'" target="_blank" rel="noopener" style="text-decoration:none;color:inherit" data-i="'+i+'">':'<div class="gi" data-i="'+i+'">')+'<span class="tag">'+o.k+'</span><b>'+esc(o.t)+'</b><span class="sub">'+esc(o.s)+'</span>'+(o.u?'</a>':'</div>')).join('')||'<div class="gi sub">No results for \u201c'+esc(gq.value)+'\u201d</div>';gr.style.display='block'}
 function gpick(i){const o=gout[i];if(!o)return;gr.style.display='none';gq.value='';gq.blur();o.f()}
 gq.oninput=gsearch;gq.onfocus=gsearch;
@@ -300,14 +300,18 @@ gq.onkeydown=e=>{if(e.key==='Enter')gpick(0);if(e.key==='Escape'){gr.style.displ
 gr.onclick=e=>{const d=e.target.closest('[data-i]');if(d)gpick(+d.dataset.i)};
 document.addEventListener('click',e=>{if(!e.target.closest('#gs'))gr.style.display='none'});
 document.addEventListener('keydown',e=>{if(e.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();gq.focus()}});
-async function aiSearch(q){const p=$('#gans');p.style.display='block';p.innerHTML='';
-const h=document.createElement('div');h.className='row';h.style.justifyContent='space-between';h.innerHTML='<h2 style="margin:0">Web answer</h2><button class="x" aria-label="Close">✕</button>';
-const b=document.createElement('p');b.className='sub';b.style.cssText='white-space:pre-wrap;margin:12px 0 0;color:var(--text)';b.textContent='Searching…';
-const a=document.createElement('a');a.className='wl';a.href='https://www.google.com/search?q='+encodeURIComponent(q);a.target='_blank';a.rel='noopener';a.textContent='Search Google instead ↗';a.style.cssText='display:inline-block;margin-top:12px;font-size:13px';
-h.querySelector('button').onclick=()=>{p.style.display='none'};p.append(h,b,a);
-const s=await getS();if(!s){b.textContent='The answer service is not available here. Use the Google link below.';return}
-try{const r=await s('Answer this search query clearly and concisely in plain text (no markdown, under 150 words). If it needs live or very recent information you cannot verify, say so briefly.\n\nQuery: '+q,{cache:false,onText:({text})=>{b.textContent=text}});b.textContent=r.text}
-catch(e){b.textContent=e&&e.code==='rate_limited'?'Too many requests right now. Try again in a moment.':e&&e.code==='not_granted'?'Permission to use Claude was declined.':'Could not get an answer. Try the Google link below.'}}
+async function wikiSearch(q){const p=$('#gans');p.style.display='block';p.innerHTML='';
+const h=document.createElement('div');h.className='row';h.style.justifyContent='space-between';h.innerHTML='<h2 style="margin:0">Wikipedia results</h2><button class="x" aria-label="Close">✕</button>';
+const b=document.createElement('div');b.style.marginTop='12px';b.textContent='Searching…';
+const link=(t,u)=>{const a=document.createElement('a');a.className='wl';a.href=u;a.target='_blank';a.rel='noopener';a.textContent=t;return a};
+const g=link('Search Google instead ↗','https://www.google.com/search?q='+encodeURIComponent(q));g.style.cssText='display:inline-block;margin-top:12px;font-size:13px';
+h.querySelector('button').onclick=()=>{p.style.display='none'};p.append(h,b,g);
+try{const r=await fetch('https://en.wikipedia.org/w/api.php?action=query&list=search&srlimit=5&format=json&origin=*&srsearch='+encodeURIComponent(q));if(!r.ok)throw 0;
+const list=(await r.json()).query.search;b.textContent=list.length?'':'Nothing found. Try the Google link below.';
+list.forEach(x=>{const d=document.createElement('div');d.style.marginBottom='12px';const t=document.createElement('p');t.className='sub';t.style.cssText='margin:4px 0 0;font-size:13px';
+t.textContent=new DOMParser().parseFromString(x.snippet,'text/html').body.textContent+'…';
+d.append(link(x.title,'https://en.wikipedia.org/?curid='+x.pageid),t);b.append(d)})}
+catch(e){b.textContent='Could not reach Wikipedia. Try the Google link below.'}}
 // Gallery (images are stored in this browser)
 let gal=[],gcur=0,garm=null;
 function gdb(){return new Promise((res,rej)=>{try{const r=indexedDB.open('infinity_gallery',1);r.onupgradeneeded=()=>r.result.createObjectStore('i',{keyPath:'id',autoIncrement:true});r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}})}
@@ -348,7 +352,12 @@ $('#send').onclick=()=>ask($('#q').value);$('#q').onkeydown=e=>{if(e.key==='Ente
 $('#gpt').onclick=()=>{const t=$('#q').value.trim();$('#gpt').href='https://chatgpt.com/'+(t?'?q='+encodeURIComponent(t):'')};
 // Real AI chat via Claude (falls back to the quick helper if unavailable)
 let hist=[],smp,busy=false;
-async function getS(){if(smp!==undefined)return smp;try{smp=window.claude&&claude.use?await claude.use('sample'):null}catch(e){smp=null}return smp}
+// Paste your Cloudflare Worker address between the quotes to turn on real AI replies
+const NULL_URL='https://idk.loganb201045.workers.dev';
+async function getS(){if(smp!==undefined)return smp;
+if(NULL_URL){smp=async messages=>{const r=await fetch(NULL_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages})});
+if(!r.ok)throw{code:r.status===429?'rate_limited':'failed'};const d=await r.json();if(!d.text)throw{code:'failed'};return{text:d.text}};return smp}
+try{smp=window.claude&&claude.use?await claude.use('sample'):null}catch(e){smp=null}return smp}
 function localAns(t){const l=t.toLowerCase();return /idea|project|brainstorm|podcast|app/.test(l)?rep.idea:/plan|week|schedule/.test(l)?rep.plan:/note|organi/.test(l)?rep.note:'Tell me more. What is the goal, and who is it for? I can break it into small steps.'}
 async function ask(t){t=t.trim();if(!t||busy)return;$('#q').value='';say(t,'me');busy=true;
 const s=await getS();if(!s){say(localAns(t),'ai');busy=false;return}
@@ -357,7 +366,7 @@ const el=document.createElement('div');el.className='msg ai';el.textContent='Thi
 const ctx='You are NULL, the assistant inside Infinity, a personal hub app with notes, music and customization. Help the user brainstorm, organize and create. Be concise and friendly. Reply in plain text with no markdown.';
 let msgs=hist.slice(-10).map(m=>({role:m.role,content:m.content}));if(msgs[0].role==='assistant')msgs.shift();msgs[0].content=ctx+'\n\n'+msgs[0].content;
 try{const r=await s(msgs,{cache:false,onText:({text})=>{el.textContent=text;$('#chat').scrollTop=1e5}});el.textContent=r.text;hist.push({role:'assistant',content:r.text})}
-catch(e){hist.pop();el.textContent=e&&e.code==='rate_limited'?'Too many requests right now. Try again in a moment.':(e&&e.code==='not_granted'?'Permission to use Claude was declined, so here is the quick helper instead.\n\n':'')+localAns(t)}
+catch(e){hist.pop();el.textContent=e&&e.code==='rate_limited'?'Too many requests right now. Try again in a moment.':'I could not reach the AI, so here is a quick built-in tip instead.\n\n'+localAns(t)}
 finally{busy=false;$('#chat').scrollTop=1e5}}
 $$('[data-p]').forEach(c=>c.onclick=()=>ask(c.dataset.p));
 renderHome();
