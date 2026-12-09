@@ -111,6 +111,10 @@ section>h1{font-size:26px}.hero{padding:26px 20px;border-radius:26px}.hero h1{fo
 [dir=rtl] nav{left:auto;right:12px}[dir=rtl] main{margin-left:0;margin-right:98px}[dir=rtl] .hero:after{right:auto;left:24px}
 @media(max-width:700px){[dir=rtl] nav{right:8px}[dir=rtl] main{margin-right:70px}}
 nav button small{max-width:50px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#cgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.chead{font-size:11px;color:var(--muted);text-align:center}
+.cday{min-height:64px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;color:var(--text);cursor:pointer;display:flex;flex-direction:column;gap:2px;align-items:stretch;padding:4px;font:inherit;font-size:13px;text-align:start;overflow:hidden}
+.cday.today{border-color:var(--a3)}.cday.on{outline:2px solid var(--a1)}.cday small{font-size:10px;color:#05060f;border-radius:5px;padding:0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cday em{font-size:10px;color:var(--muted)}
+@media(max-width:700px){.cday{min-height:46px}.cday small{font-size:0;height:5px;padding:0}}
 </style>
 </head>
 <body>
@@ -136,6 +140,15 @@ nav button small{max-width:50px;overflow:hidden;white-space:nowrap;text-overflow
 <div class="row" style="flex-wrap:wrap"><div id="ncols"></div><button class="btn" id="nadd">Save note</button><button class="btn ghost" id="ncancel" style="display:none">Cancel</button></div></div>
 <div class="row" style="margin-bottom:12px"><input id="nsearch" placeholder="Search notes"></div><div id="ntags"></div>
 <div class="grid" id="notes"></div></section>
+
+<section id="calendar"><h1>Calendar</h1><p class="sub">Keep your plans, events and important dates here, or ask NULL to add them. Saved in this browser.</p>
+<div class="card" style="margin-bottom:14px"><div class="row" style="flex-wrap:wrap;margin-bottom:12px"><button class="btn ghost" id="cprev" aria-label="Previous month">‹</button><b id="cmonth" style="min-width:150px;text-align:center"></b><button class="btn ghost" id="cnext" aria-label="Next month">›</button><button class="btn ghost" id="ctoday">Today</button></div><div id="cgrid"></div></div>
+<div class="card" style="margin-bottom:14px"><h2 id="cpicked"></h2><ul id="cdaylist"></ul></div>
+<form class="card" id="cform" style="margin-bottom:14px"><input id="ctitle" placeholder="What is happening?" required>
+<div class="row" style="flex-wrap:wrap;margin:10px 0"><input type="date" id="cdate" required style="width:auto;flex:0 0 auto"><input type="time" id="ctime" style="width:auto;flex:0 0 auto"><select id="ctype"><option value="plan">Plan</option><option value="event" selected>Event</option><option value="date">Important date</option></select><label><input type="checkbox" id="cyearly" style="width:auto"> Repeats every year</label></div>
+<textarea id="cdetails" rows="2" placeholder="Details (optional)"></textarea>
+<div class="row" style="flex-wrap:wrap;margin-top:10px"><button class="btn" id="csave">Add to calendar</button><button class="btn ghost" type="button" id="ccancel" style="display:none">Cancel</button><span class="sub" id="cmsg" style="margin:0"></span></div></form>
+<div class="card"><h2>Upcoming</h2><ul id="csoon"></ul></div></section>
 
 <section id="music"><h1>Music</h1><p class="sub">Add your own MP3s or other audio files and they stay in your library.</p>
 <div class="row" style="margin-bottom:14px;flex-wrap:wrap"><label class="btn" style="cursor:pointer">＋ Add your songs<input type="file" id="mf" accept="audio/*" multiple hidden></label><button class="btn ghost" id="mclr">Remove my songs</button></div>
@@ -366,6 +379,20 @@ Song|Canción|Song|Chanson|Música|Песня|أغنية|歌曲|曲|노래
 Setting|Ajuste|Einstellung|Réglage|Ajuste|Настройка|إعداد|设置|設定|설정
 Image|Imagen|Bild|Image|Imagem|Картинка|صورة|图片|画像|이미지
 Activity|Actividad|Aktivität|Activité|Atividade|Действие|نشاط|活动|操作|활동
+Calendar|Calendario|Kalender|Calendrier|Calendário|Календарь|التقويم|日历|カレンダー|캘린더
+Keep your plans, events and important dates here, or ask NULL to add them. Saved in this browser.|Guarda aquí planes, eventos y fechas, o pide a NULL que los añada. Se guardan en este navegador.|Pläne, Termine und wichtige Daten, auch per NULL. In diesem Browser gespeichert.|Vos projets, événements et dates, ou demandez à NULL. Enregistrés dans ce navigateur.|Guarde planos, eventos e datas, ou peça ao NULL. Salvos neste navegador.|Планы, события и даты — или попросите NULL. Хранятся в этом браузере.|احتفظ بخططك ومناسباتك هنا أو اطلب من NULL إضافتها. تُحفظ في هذا المتصفح.|在这里记录计划、活动和重要日期，也可让 NULL 添加。保存在此浏览器中。|予定や記念日を管理。NULLに追加を頼めます。このブラウザに保存されます。|계획, 일정, 기념일을 기록하거나 NULL에게 부탁하세요. 이 브라우저에 저장됩니다.
+Today|Hoy|Heute|Aujourd’hui|Hoje|Сегодня|اليوم|今天|今日|오늘
+Upcoming|Próximos|Demnächst|À venir|Próximos|Предстоящие|القادم|即将到来|今後の予定|다가오는 일정
+Nothing planned.|Nada planeado.|Nichts geplant.|Rien de prévu.|Nada planejado.|Ничего не запланировано.|لا شيء مخطط.|暂无安排。|予定はありません。|일정이 없습니다.
+What is happening?|¿Qué va a pasar?|Was steht an?|Qu’est-ce qui est prévu ?|O que vai acontecer?|Что запланировано?|ما الذي سيحدث؟|有什么安排？|予定の内容は？|무슨 일정인가요?
+Plan|Plan|Plan|Projet|Plano|План|خطة|计划|プラン|계획
+Event|Evento|Termin|Événement|Evento|Событие|حدث|活动|イベント|일정
+Important date|Fecha importante|Wichtiges Datum|Date importante|Data importante|Важная дата|تاريخ مهم|重要日期|記念日|기념일
+Repeats every year|Se repite cada año|Jährlich wiederholen|Chaque année|Repete todo ano|Каждый год|يتكرر كل عام|每年重复|毎年繰り返す|매년 반복
+Details (optional)|Detalles (opcional)|Details (optional)|Détails (facultatif)|Detalhes (opcional)|Подробности (необязательно)|تفاصيل (اختياري)|详情（可选）|詳細（任意）|세부 내용 (선택)
+Add to calendar|Añadir al calendario|Zum Kalender hinzufügen|Ajouter au calendrier|Adicionar ao calendário|Добавить в календарь|إضافة إلى التقويم|添加到日历|カレンダーに追加|캘린더에 추가
+Save changes|Guardar cambios|Änderungen speichern|Enregistrer|Salvar alterações|Сохранить изменения|حفظ التغييرات|保存更改|変更を保存|변경 저장
+Delete this from your calendar?|¿Eliminar esto del calendario?|Aus dem Kalender löschen?|Supprimer du calendrier ?|Excluir do calendário?|Удалить из календаря?|حذف هذا من التقويم؟|从日历中删除？|カレンダーから削除しますか？|캘린더에서 삭제할까요?
 Tap to play|Toca para reproducir|Zum Abspielen tippen|Toucher pour écouter|Toque para ouvir|Нажмите, чтобы играть|اضغط للتشغيل|点击播放|タップで再生|눌러서 재생`;
 const LANG=(()=>{try{const v=JSON.parse(localStorage.getItem('inf_lang'));return LANGS.some(l=>l[0]===v)?v:'en'}catch(e){return 'en'}})();
 const LOC=LANG==='en'?[]:LANG;
@@ -384,14 +411,14 @@ function T(text){
   return out===undefined?text:pre+out+post}
 function startTranslating(){
   if(LANG==='en')return;
-  const mine='#notes .card>.row b,#notes .card>p,#notes .tag,#ntags,#nlink option:not([value=""]),#tracks b,#gal .cap,#lang,script,style';
+  const mine='#notes .card>.row b,#notes .card>p,#notes .tag,#ntags,#nlink option:not([value=""]),#tracks b,#gal .cap,#lang,#cgrid small,#cdaylist b,#csoon b,.cal-text,script,style';
   const text=n=>{if(!n.parentElement||n.parentElement.closest(mine))return;const v=T(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v};
   const attrs=el=>['placeholder','title','aria-label'].forEach(a=>{const v=el.getAttribute(a);if(v){const t=T(v);if(t!==v)el.setAttribute(a,t)}});
   const walk=n=>{if(n.nodeType===3)return text(n);if(n.nodeType!==1)return;attrs(n);n.childNodes.forEach(walk)};
   walk(document.body);
   new MutationObserver(list=>list.forEach(r=>r.type==='characterData'?text(r.target):r.addedNodes.forEach(walk))).observe(document.body,{subtree:true,childList:true,characterData:true});
 }
-const tabs=[['home','⌂','Home'],['work','✎','Notes'],['music','♫','Music'],['art','❀','Art'],['models','◆','Models'],['gallery','▣','Gallery'],['foundx','✦','Found-X'],['ai','✧','NULL'],['themes','◐','Style']];
+const tabs=[['home','⌂','Home'],['work','✎','Notes'],['calendar','▦','Calendar'],['music','♫','Music'],['art','❀','Art'],['models','◆','Models'],['gallery','▣','Gallery'],['foundx','✦','Found-X'],['ai','✧','NULL'],['themes','◐','Style']];
 $('#nav').innerHTML='<div class="logo">∞</div>'+tabs.map(t=>`<button data-t="${t[0]}" title="${t[2]}">${t[1]}<small>${t[2]}</small></button>`).join('');
 let recent=ld('recent',['Welcome to Infinity']);
 function log(m){recent.unshift(m);recent=recent.slice(0,6);sv('recent',recent);renderHome()}
@@ -514,7 +541,7 @@ $('#pp').onclick=()=>{if(!songs.length){$('#np').textContent='Add a song first';
 if(!ld('nobuiltin',0)){liked=[];played=[];sv('liked',liked);sv('played',played);sv('nobuiltin',1)}
 loadF();
 // Site-wide search
-const pgs=[['home','Home','dashboard clock recent shortcuts'],['work','Notes','workspace notes ideas write'],['music','Music','songs player playlist audio upload'],['gallery','Gallery','images photos pictures wallpapers upload'],['foundx','Foundation-X','game vr quest raptorvr survival exploration island'],['models','Models','3d model design build shapes obj unity'],['art','Art','draw drawing paint sketch brush canvas'],['themes','Style','customization theme color background layout'],['ai','NULL','ai assistant chat ask brainstorm help claude']];
+const pgs=[['home','Home','dashboard clock recent shortcuts'],['work','Notes','workspace notes ideas write'],['music','Music','songs player playlist audio upload'],['gallery','Gallery','images photos pictures wallpapers upload'],['foundx','Foundation-X','game vr quest raptorvr survival exploration island'],['models','Models','3d model design build shapes obj unity'],['art','Art','draw drawing paint sketch brush canvas'],['calendar','Calendar','schedule plans events dates birthday month'],['themes','Style','customization theme color background layout'],['ai','NULL','ai assistant chat ask brainstorm help claude']];
 const gq=$('#gsq'),gr=$('#gres');let gout=[];
 function gsearch(){const q=gq.value.trim().toLowerCase();if(!q){gr.style.display='none';return}const out=[];
 pgs.forEach(p=>{if((p[1]+' '+T(p[1])+' '+p[2]).toLowerCase().includes(q))out.push({k:'Page',t:p[1],s:'Open this page',f:()=>go(p[0])})});
@@ -810,14 +837,89 @@ $('#agal').onclick=()=>cv.toBlob(async blob=>{const name='Drawing '+new Date().t
   gpush(id,name,blob);drawG();$('#amsg').textContent=note;log('Saved a drawing to Gallery')});
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&e.key.toLowerCase()==='z'&&$('#art').classList.contains('on')){e.preventDefault();undo()}});
 })();
+// Calendar
+const Cal=(()=>{
+let events=ld('events',[]),month=new Date(),picked=null,editing=null;
+const pad=n=>String(n).padStart(2,'0'),key=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const parse=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s||''));if(!m)return null;const d=new Date(+m[1],m[2]-1,+m[3]);return key(d)===s?d:null};
+const COLORS={plan:'var(--a2)',event:'var(--a1)',date:'var(--a3)'},NAMES={plan:'Plan',event:'Event',date:'Important date'};
+picked=key(new Date());
+const on=day=>events.filter(e=>e.date===day||(e.yearly&&e.date.slice(5)===day.slice(5)&&day>e.date)).sort((a,b)=>(a.time||'').localeCompare(b.time||''));
+const clock=t=>{if(!t)return'';const[h,m]=t.split(':');return new Date(2000,0,1,+h,+m).toLocaleTimeString(LOC,{hour:'numeric',minute:'2-digit',hourCycle:clk.h24?'h23':'h12'})};
+const row=(e,day)=>'<li class="item"><span style="border-inline-start:4px solid '+COLORS[e.type]+';padding-inline-start:10px"><b>'+esc(e.title)+'</b><br><span class="sub" style="margin:0">'+
+  esc(parse(day).toLocaleDateString(LOC,{weekday:'short',month:'short',day:'numeric',year:'numeric'}))+(e.time?' · '+esc(clock(e.time)):'')+' · <span>'+NAMES[e.type]+'</span></span>'+
+  (e.details?'<br><span class="sub cal-text" style="margin:0;white-space:pre-wrap">'+esc(e.details)+'</span>':'')+'</span><span style="white-space:nowrap"><button class="x" data-edit="'+e.id+'" title="Edit">✎</button><button class="x" data-del="'+e.id+'" title="Delete">✕</button></span></li>';
+function draw(){
+  const y=month.getFullYear(),m=month.getMonth(),today=key(new Date());
+  $('#cmonth').textContent=month.toLocaleDateString(LOC,{month:'long',year:'numeric'});
+  let html='';for(let i=0;i<7;i++)html+='<div class="chead">'+esc(new Date(2023,0,1+i).toLocaleDateString(LOC,{weekday:'short'}))+'</div>';
+  for(let i=0;i<new Date(y,m,1).getDay();i++)html+='<div></div>';
+  for(let d=1;d<=new Date(y,m+1,0).getDate();d++){const day=key(new Date(y,m,d)),list=on(day);
+    html+='<button class="cday'+(day===today?' today':'')+(day===picked?' on':'')+'" data-day="'+day+'"><span>'+d+'</span>'+
+      list.slice(0,2).map(e=>'<small style="background:'+COLORS[e.type]+'">'+esc(e.title)+'</small>').join('')+(list.length>2?'<em>+'+(list.length-2)+'</em>':'')+'</button>'}
+  $('#cgrid').innerHTML=html;
+  $('#cpicked').textContent=parse(picked).toLocaleDateString(LOC,{weekday:'long',month:'long',day:'numeric'});
+  $('#cdaylist').innerHTML=on(picked).map(e=>row(e,picked)).join('')||'<p class="sub" style="margin:0">Nothing planned.</p>';
+  const soon=[];for(let i=0;i<366&&soon.length<8;i++){const d=new Date();d.setDate(d.getDate()+i);const day=key(d);on(day).forEach(e=>soon.push(row(e,day)))}
+  $('#csoon').innerHTML=soon.slice(0,8).join('')||'<p class="sub" style="margin:0">Nothing planned.</p>';
+}
+const save=()=>{sv('events',events);draw()};
+function reset(){editing=null;$('#cform').reset();$('#cdate').value=picked;$('#csave').textContent='Add to calendar';$('#ccancel').style.display='none'}
+// Checks and tidies an event; used by the form and by NULL
+function tidy(a,base){const e={...base};
+  if(a.title!==undefined)e.title=String(a.title).trim().slice(0,120);
+  if(a.date!==undefined){if(!parse(String(a.date)))return{error:'The date must be a real date written as YYYY-MM-DD'};e.date=String(a.date)}
+  if(a.time!==undefined){const t=String(a.time||'');if(t&&!/^([01]\d|2[0-3]):[0-5]\d$/.test(t))return{error:'The time must be 24-hour HH:MM'};e.time=t}
+  if(a.type!==undefined)e.type=NAMES[a.type]?a.type:'event';
+  if(a.details!==undefined)e.details=String(a.details).slice(0,1000);
+  if(a.yearly!==undefined)e.yearly=a.yearly===true||a.yearly==='true';
+  if(!e.title)return{error:'A title is needed'};if(!e.date)return{error:'A date is needed'};
+  return{e}}
+function add(a){let id=Date.now();while(events.some(e=>e.id===id))id++;
+  const r=tidy(a,{id,time:'',type:'event',details:'',yearly:false});if(r.error)return r;
+  events.push(r.e);log('Added to calendar: '+r.e.title);save();return{ok:true,id:String(id)}}
+function edit(id,a){const i=events.findIndex(e=>String(e.id)===String(id));if(i<0)return{error:'No event with that id'};
+  const r=tidy(a,events[i]);if(r.error)return r;events[i]=r.e;save();return{ok:true}}
+function remove(id){const i=events.findIndex(e=>String(e.id)===String(id));if(i<0)return{error:'No event with that id'};
+  events.splice(i,1);if(editing===String(id))reset();save();return{ok:true}}
+function find(id){const e=events.find(x=>String(x.id)===String(id));return e?{...e}:null}
+function restore(changes){changes.forEach((was,id)=>{const i=events.findIndex(e=>String(e.id)===String(id));
+  if(!was){if(i>=0)events.splice(i,1)}else if(i>=0)events[i]=was;else events.push(was)});save()}
+function list(a){const from=parse(a.from)?a.from:key(new Date()),end=parse(from);end.setFullYear(end.getFullYear()+1);
+  const to=parse(a.to)?a.to:key(end),out=[];
+  for(const d=parse(from);key(d)<=to&&out.length<50;d.setDate(d.getDate()+1))on(key(d)).forEach(e=>out.push({id:String(e.id),title:e.title,date:key(d),time:e.time,type:e.type,details:e.details.slice(0,200),yearly:e.yearly}));
+  return{from,to,events:out}}
+$('#cgrid').onclick=e=>{const b=e.target.closest('[data-day]');if(!b)return;picked=b.dataset.day;if(!editing)$('#cdate').value=picked;draw()};
+$('#cprev').onclick=()=>{month=new Date(month.getFullYear(),month.getMonth()-1,1);draw()};
+$('#cnext').onclick=()=>{month=new Date(month.getFullYear(),month.getMonth()+1,1);draw()};
+$('#ctoday').onclick=()=>{month=new Date();picked=key(month);if(!editing)$('#cdate').value=picked;draw()};
+$('#calendar').addEventListener('click',e=>{const ed=e.target.dataset.edit,del=e.target.dataset.del;
+  if(ed){const v=find(ed);if(!v)return;editing=ed;$('#ctitle').value=v.title;$('#cdate').value=v.date;$('#ctime').value=v.time;$('#ctype').value=v.type;$('#cdetails').value=v.details;$('#cyearly').checked=v.yearly;
+    $('#csave').textContent='Save changes';$('#ccancel').style.display='';$('#cform').scrollIntoView({behavior:'smooth',block:'center'})}
+  if(del&&confirm(T('Delete this from your calendar?')))remove(del)});
+$('#ccancel').onclick=reset;
+$('#cform').onsubmit=e=>{e.preventDefault();
+  const a={title:$('#ctitle').value,date:$('#cdate').value,time:$('#ctime').value,type:$('#ctype').value,details:$('#cdetails').value,yearly:$('#cyearly').checked};
+  const r=editing?edit(editing,a):add(a);$('#cmsg').textContent=r.error||'';if(r.error)return;
+  picked=a.date;month=parse(picked);reset();draw()};
+reset();draw();
+document.querySelector('nav [data-t=calendar]').addEventListener('click',draw);
+return{add,edit,remove,find,restore,list,today:()=>key(new Date())}
+})();
+
 // NULL talks to the Supabase function "null-chat". The Groq key is stored there, never in this page.
 (()=>{
 const box=$('#nullchat'),status=$('#nullProviderStatus');
 const API_ENDPOINT=SUPABASE_URL+'/functions/v1/null-chat';
 let hist=[],busy=false;
 // NULL's note actions (the list of tools it is offered lives in the Supabase function)
-let before=new Map(); // how notes looked before this reply, for Undo
+let before=new Map(),calBefore=new Map(); // how things looked before this reply, for Undo
 function runTool(name,a){
+ const was=id=>{if(!calBefore.has(String(id)))calBefore.set(String(id),Cal.find(id))};
+ if(name==='list_events')return Cal.list(a);
+ if(name==='add_event'){const r=Cal.add(a);if(r.ok)calBefore.set(r.id,null);return r}
+ if(name==='edit_event'){const old=Cal.find(a.id),r=Cal.edit(a.id,a);if(r.ok&&!calBefore.has(String(a.id)))calBefore.set(String(a.id),old);return r}
+ if(name==='delete_event'){was(a.id);return Cal.remove(a.id)}
  const find=()=>notes.find(n=>String(n.id)===String(a.id));
  const tags=v=>(Array.isArray(v)?v:[]).map(t=>String(t).trim().replace(/^#/,'')).filter(Boolean);
  if(name==='list_notes'){const q=String(a.search||'').toLowerCase(),found=notes.filter(n=>(n.t+' '+n.b+' '+n.tags.join(' ')).toLowerCase().includes(q));
@@ -840,9 +942,9 @@ function runTool(name,a){
  return{error:'Unknown tool'}}
 function relink(from,to){notes.forEach(x=>{if(!x.b.includes('[['+from+']]'))return;if(!before.has(x.id))before.set(x.id,JSON.parse(JSON.stringify(x)));x.b=x.b.split('[['+from+']]').join('[['+to+']]')})}
 function saveNotes(){nsave();renderN()}
-function offerUndo(changes){
- const b=document.createElement('button');b.className='chip';b.style.alignSelf='flex-start';b.textContent='Undo note changes';
- b.onclick=()=>{changes.forEach((was,id)=>{const i=notes.findIndex(n=>n.id===id);
+function offerUndo(changes,calChanges){
+ const b=document.createElement('button');b.className='chip';b.style.alignSelf='flex-start';b.textContent='Undo changes';
+ b.onclick=()=>{Cal.restore(calChanges);changes.forEach((was,id)=>{const i=notes.findIndex(n=>n.id===id);
    if(!was){if(i>=0)notes.splice(i,1)}else{const back={...was,ts:Date.now()};if(i>=0)notes[i]=back;else notes.unshift(back)}});
   resetForm();saveNotes();b.textContent='Undone';b.disabled=true};
  box.appendChild(b);box.scrollTop=box.scrollHeight}
@@ -854,15 +956,15 @@ async function ask(t){
  status.textContent='● THINKING';
  const el=say('Thinking…','ai');
  hist.push({role:'user',content:t});
- before=new Map();
+ before=new Map();calBefore=new Map();
   try{
    const messages=hist.slice(-10);
    let reply='';
-   for(let round=0;round<8&&!reply;round++){
+   for(let round=0;round<12&&!reply;round++){
     const response=await fetch(API_ENDPOINT,{
      method:'POST',
      headers:{'Content-Type':'application/json'},
-     body:JSON.stringify({messages})
+     body:JSON.stringify({messages,today:Cal.today()+' ('+new Date().toLocaleDateString('en',{weekday:'long'})+')'})
     });
     let data={};
     try{data=await response.json()}catch(e){}
@@ -875,7 +977,7 @@ async function ask(t){
       messages.push({role:'tool',tool_call_id:call.id,content:JSON.stringify(out)})}
     }else reply=msg.content||'No response received.';
    }
-   if(!reply)reply='I stopped after several steps. Check your notes, then ask me again if something is missing.';
+   if(!reply)reply='I stopped after several steps. Check your notes and calendar, then ask me again if something is missing.';
   el.textContent=reply;
   hist.push({role:'assistant',content:reply});
   status.textContent='● CONNECTED';
@@ -886,7 +988,7 @@ async function ask(t){
   status.textContent='● CONNECTION ISSUE';
  }finally{
   busy=false;$('#nullsend').disabled=false;box.scrollTop=box.scrollHeight;
-  if(before.size)offerUndo(before);
+  if(before.size||calBefore.size)offerUndo(before,calBefore);
  }
 }
 $('#nullsend').onclick=()=>ask($('#nullq').value);
