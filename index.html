@@ -131,7 +131,7 @@ nav button small{max-width:50px;overflow:hidden;white-space:nowrap;text-overflow
 <h2 style="margin-top:26px">Account</h2><div class="card"><p class="sub" id="awho" style="margin:0 0 12px"></p>
 <form id="aform" class="row" style="flex-wrap:wrap;display:none"><input id="aemail" type="email" placeholder="Email" autocomplete="username" required style="min-width:180px"><input id="apass" type="password" placeholder="Password" autocomplete="current-password" required minlength="6" style="min-width:180px"><button class="btn">Sign in</button></form>
 <button class="btn ghost" id="asignout" style="display:none">Sign out</button><p class="sub" id="astat" style="margin:10px 0 0;font-size:13px"></p></div>
-<h2 style="margin-top:26px">Recent activity</h2><div class="card"><ul id="recent"></ul></div>
+
 </section>
 
 <section id="work"><h1>Workspace</h1><p class="sub">Write, edit, tag and link your notes. Type [[Note title]] inside a note to link it to another note. Sign in on Home to sync them across devices.</p>
@@ -256,7 +256,6 @@ Synced|Sincronizado|Synchronisiert|Synchronisé|Sincronizado|Синхрониз�
 Could not save your latest changes, so you are still signed in. Check your connection.|No se guardaron los últimos cambios, así que sigues conectado. Revisa tu conexión.|Die letzten Änderungen wurden nicht gespeichert, du bleibst angemeldet. Prüfe die Verbindung.|Dernières modifications non enregistrées, vous restez connecté. Vérifiez la connexion.|Não foi possível salvar as últimas alterações; você continua conectado. Verifique a conexão.|Последние изменения не сохранены, вы всё ещё в аккаунте. Проверьте подключение.|تعذر حفظ آخر التغييرات، لذا ما زلت مسجلاً. تحقق من الاتصال.|无法保存最新更改，因此你仍处于登录状态。请检查网络。|最新の変更を保存できないため、ログインしたままです。接続を確認してください。|최근 변경 사항을 저장하지 못해 로그인 상태가 유지됩니다. 연결을 확인하세요.
 Email|Correo|E-Mail|E-mail|E-mail|Эл. почта|البريد الإلكتروني|邮箱|メール|이메일
 Password|Contraseña|Passwort|Mot de passe|Senha|Пароль|كلمة المرور|密码|パスワード|비밀번호
-Recent activity|Actividad reciente|Letzte Aktivität|Activité récente|Atividade recente|Недавние действия|النشاط الأخير|最近活动|最近の操作|최근 활동
 Welcome to Infinity|Te damos la bienvenida a Infinity|Willkommen bei Infinity|Bienvenue sur Infinity|Boas-vindas ao Infinity|Добро пожаловать в Infinity|مرحبًا بك في Infinity|欢迎使用 Infinity|Infinity へようこそ|Infinity에 오신 것을 환영합니다
 Saved note:|Nota guardada:|Notiz gespeichert:|Note enregistrée :|Nota salva:|Заметка сохранена:|تم حفظ الملاحظة:|已保存笔记：|ノートを保存：|노트 저장:
 Edited note:|Nota editada:|Notiz bearbeitet:|Note modifiée :|Nota editada:|Заметка изменена:|تم تعديل الملاحظة:|已编辑笔记：|ノートを編集：|노트 수정:
@@ -420,8 +419,8 @@ function startTranslating(){
 }
 const tabs=[['home','⌂','Home'],['work','✎','Notes'],['calendar','▦','Calendar'],['music','♫','Music'],['art','❀','Art'],['models','◆','Models'],['gallery','▣','Gallery'],['foundx','✦','Found-X'],['ai','✧','NULL'],['themes','◐','Style']];
 $('#nav').innerHTML='<div class="logo">∞</div>'+tabs.map(t=>`<button data-t="${t[0]}" title="${t[2]}">${t[1]}<small>${t[2]}</small></button>`).join('');
-let recent=ld('recent',['Welcome to Infinity']);
-function log(m){recent.unshift(m);recent=recent.slice(0,6);sv('recent',recent);renderHome()}
+try{localStorage.removeItem('inf_recent')}catch(e){}
+function log(){renderHome()}
 function go(id){$$('section').forEach(s=>s.classList.toggle('on',s.id===id));$$('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===id))}
 $$('nav button').forEach(b=>b.onclick=()=>go(b.dataset.t));go('home');
 // Home
@@ -444,7 +443,7 @@ const setClock=()=>{sv('clock',clk);tick();drawClockOpts()};
 $('#cstyle').onclick=e=>{if(e.target.dataset.cs){clk.style=e.target.dataset.cs;setClock()}};
 $('#cfmt').onclick=e=>{if(e.target.dataset.h){clk.h24=e.target.dataset.h==='1';setClock()}};
 drawClockOpts();
-function renderHome(){$('#recent').innerHTML=recent.map(r=>`<li class="item">${esc(r)}</li>`).join('');$('#ncount').textContent=notes.length}
+function renderHome(){$('#ncount').textContent=notes.length}
 // Discover
 const items=[['Tools','Excalidraw','Sketch diagrams that feel hand-drawn.'],['Tools','Regex101','Test and explain regular expressions.'],['Tech','WebGPU demos','See what next-gen graphics in the browser can do.'],['Tech','Rust in the browser','Fast code compiled to WebAssembly.'],['Projects','Open source hub','Find a beginner-friendly project to join.'],['Projects','Hackathon ideas','Starter prompts for weekend builds.'],['Tools','Color palettes','Generate harmonious color schemes.']];
 let cat='All';const cats=['All',...new Set(items.map(i=>i[0]))];
@@ -541,7 +540,7 @@ $('#pp').onclick=()=>{if(!songs.length){$('#np').textContent='Add a song first';
 if(!ld('nobuiltin',0)){liked=[];played=[];sv('liked',liked);sv('played',played);sv('nobuiltin',1)}
 loadF();
 // Site-wide search
-const pgs=[['home','Home','dashboard clock recent shortcuts'],['work','Notes','workspace notes ideas write'],['music','Music','songs player playlist audio upload'],['gallery','Gallery','images photos pictures wallpapers upload'],['foundx','Foundation-X','game vr quest raptorvr survival exploration island'],['models','Models','3d model design build shapes obj unity'],['art','Art','draw drawing paint sketch brush canvas'],['calendar','Calendar','schedule plans events dates birthday month'],['themes','Style','customization theme color background layout'],['ai','NULL','ai assistant chat ask brainstorm help claude']];
+const pgs=[['home','Home','dashboard clock shortcuts'],['work','Notes','workspace notes ideas write'],['music','Music','songs player playlist audio upload'],['gallery','Gallery','images photos pictures wallpapers upload'],['foundx','Foundation-X','game vr quest raptorvr survival exploration island'],['models','Models','3d model design build shapes obj unity'],['art','Art','draw drawing paint sketch brush canvas'],['calendar','Calendar','schedule plans events dates birthday month'],['themes','Style','customization theme color background layout'],['ai','NULL','ai assistant chat ask brainstorm help claude']];
 const gq=$('#gsq'),gr=$('#gres');let gout=[];
 function gsearch(){const q=gq.value.trim().toLowerCase();if(!q){gr.style.display='none';return}const out=[];
 pgs.forEach(p=>{if((p[1]+' '+T(p[1])+' '+p[2]).toLowerCase().includes(q))out.push({k:'Page',t:p[1],s:'Open this page',f:()=>go(p[0])})});
@@ -550,7 +549,7 @@ songs.forEach((s,i)=>{if((s[0]+' '+s[1]).toLowerCase().includes(q))out.push({k:'
 ['Purple','Pink','Green','Orange','Red','Blue','Teal','Gold','Lime','Magenta','Sunset','Silver'].forEach((n,i)=>{if(('accent color theme '+n).toLowerCase().includes(q))out.push({k:'Setting',t:n+' accent',s:'Apply this color',f:()=>{th.a=i;sv('theme',th);applyT();go('themes')}})});
 [['Nebula',''],['Aurora','aurora'],['Solid','flat']].forEach(b=>{if(('background '+b[0]).toLowerCase().includes(q))out.push({k:'Setting',t:b[0]+' background',s:'Apply this background',f:()=>{th.bg=b[1];sv('theme',th);applyT();go('themes')}})});
 gal.forEach((g,i)=>{if(g.name.toLowerCase().includes(q))out.push({k:'Image',t:g.name,s:'Open in Gallery',f:()=>{go('gallery');gcur=i;showLb()}})});
-recent.forEach(r=>{if(r.toLowerCase().includes(q))out.push({k:'Activity',t:r,s:'Recent activity',f:()=>go('home')})});
+
 gout=out.slice(0,10);
 gr.innerHTML=gout.map((o,i)=>(o.u?'<a class="gi" href="'+o.u+'" target="_blank" rel="noopener" style="text-decoration:none;color:inherit" data-i="'+i+'">':'<div class="gi" data-i="'+i+'">')+'<span class="tag">'+o.k+'</span><b>'+esc(o.t)+'</b><span class="sub">'+esc(o.s)+'</span>'+(o.u?'</a>':'</div>')).join('')||'<div class="gi sub">No results for \u201c'+esc(gq.value)+'\u201d</div>';gr.style.display='block'}
 function gpick(i){const o=gout[i];if(!o)return;gr.style.display='none';gq.value='';gq.blur();o.f()}
@@ -666,7 +665,7 @@ $('#asignout').onclick=async()=>{
   let saved=true;await (queue=queue.then(noteSync).then(eventSync).catch(()=>{saved=false}));
   if(!saved){status('Could not save your latest changes, so you are still signed in. Check your connection.');return}
   await sb.auth.signOut({scope:'local'});setUser(null);
-  notes=[];sv('notes',notes);sv('base',{});sv('evbase',{});Cal.replace([]);sv('owner',null);recent=['Signed out'];sv('recent',recent);
+  notes=[];sv('notes',notes);sv('base',{});sv('evbase',{});Cal.replace([]);sv('owner',null);
   au.pause();au.removeAttribute('src');songs.splice(0);cur=-1;playing=false;$('#np').textContent='Pick a track';$('#pp').textContent='▶';$('#prog').style.width='0';
   resetForm();renderN();renderM();renderHome();loadF()};
 const clearHere=$('#mclr').onclick;
