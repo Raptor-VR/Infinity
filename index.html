@@ -115,6 +115,9 @@ nav button small{max-width:50px;overflow:hidden;white-space:nowrap;text-overflow
 .cday{min-height:64px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;color:var(--text);cursor:pointer;display:flex;flex-direction:column;gap:2px;align-items:stretch;padding:4px;font:inherit;font-size:13px;text-align:start;overflow:hidden}
 .cday.today{border-color:var(--a3)}.cday.on{outline:2px solid var(--a1)}.cday small{font-size:10px;color:#05060f;border-radius:5px;padding:0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cday em{font-size:10px;color:var(--muted)}
 @media(max-width:700px){.cday{min-height:46px}.cday small{font-size:0;height:5px;padding:0}}
+nav{overflow:hidden}nav button,.logo{flex:none}
+#navlist{flex:1;min-height:0;overflow-y:auto;scrollbar-width:none;display:flex;flex-direction:column;align-items:center;gap:6px;width:100%}
+#stabs{margin-bottom:8px}.spanel{display:none}.spanel.on{display:block}.spanel>.card{margin-bottom:14px}
 </style>
 </head>
 <body>
@@ -128,13 +131,9 @@ nav button small{max-width:50px;overflow:hidden;white-space:nowrap;text-overflow
 <div class="card"><h2>Workspace</h2><div class="big" id="ncount">0</div><div class="sub" style="margin:0">notes saved</div></div>
 <div class="card"><h2>Shortcuts</h2><div style="display:flex;flex-wrap:wrap" id="short"></div></div>
 </div>
-<h2 style="margin-top:26px">Account</h2><div class="card"><p class="sub" id="awho" style="margin:0 0 12px"></p>
-<form id="aform" class="row" style="flex-wrap:wrap;display:none"><input id="aemail" type="email" placeholder="Email" autocomplete="username" required style="min-width:180px"><input id="apass" type="password" placeholder="Password" autocomplete="current-password" required minlength="6" style="min-width:180px"><button class="btn">Sign in</button></form>
-<button class="btn ghost" id="asignout" style="display:none">Sign out</button><p class="sub" id="astat" style="margin:10px 0 0;font-size:13px"></p></div>
-
 </section>
 
-<section id="work"><h1>Workspace</h1><p class="sub">Write, edit, tag and link your notes. Type [[Note title]] inside a note to link it to another note. Sign in on Home to sync them across devices.</p>
+<section id="work"><h1>Workspace</h1><p class="sub">Write, edit, tag and link your notes. Type [[Note title]] inside a note to link it to another note. Sign in under Settings to sync them across devices.</p>
 <div class="card" style="margin-bottom:14px"><input id="ntitle" placeholder="Title"><textarea id="nbody" rows="4" placeholder="Write something… use [[Title]] to link notes" style="margin:10px 0"></textarea>
 <div class="row" style="flex-wrap:wrap;margin-bottom:12px"><input id="ntg" placeholder="Tags, comma separated" style="min-width:160px"><select id="nlink"></select></div>
 <div class="row" style="flex-wrap:wrap"><div id="ncols"></div><button class="btn" id="nadd">Save note</button><button class="btn ghost" id="ncancel" style="display:none">Cancel</button></div></div>
@@ -204,13 +203,25 @@ nav button small{max-width:50px;overflow:hidden;white-space:nowrap;text-overflow
 <div style="margin-top:10px"><span class="chip" data-np="Give me project ideas">Project ideas</span><span class="chip" data-np="Plan my week">Plan my week</span><span class="chip" data-np="Help me organize my notes">Organize notes</span></div>
 </div></section>
 
-<section id="themes"><h1>Customization</h1><p class="sub">Make it yours. Changes save automatically.</p>
-<div class="card" style="margin-bottom:14px"><h2>Language</h2><select id="lang" aria-label="Language"></select></div>
+<section id="settings"><h1>Settings</h1><p class="sub">Make it yours. Changes save automatically.</p>
+<div id="stabs"><button class="chip on" data-sec="account">Account</button><button class="chip" data-sec="appearance">Appearance</button><button class="chip" data-sec="clock">Clock</button><button class="chip" data-sec="language">Language</button></div>
+<div class="spanel on" data-panel="account">
+<div class="card"><h2>Account</h2><p class="sub" id="awho" style="margin:0 0 12px"></p>
+<form id="aform" class="row" style="flex-wrap:wrap;display:none"><input id="aemail" type="email" placeholder="Email" autocomplete="username" required style="min-width:180px"><input id="apass" type="password" placeholder="Password" autocomplete="current-password" required minlength="6" style="min-width:180px"><button class="btn">Sign in</button></form>
+<button class="btn ghost" id="asignout" style="display:none">Sign out</button><p class="sub" id="astat" style="margin:10px 0 0;font-size:13px"></p></div>
+</div>
+<div class="spanel" data-panel="appearance">
 <div class="card" style="margin-bottom:14px"><h2>Accent</h2><div id="sws" style="display:flex;flex-wrap:wrap;gap:10px"></div></div>
 <div class="card" style="margin-bottom:14px"><h2>Background</h2><span class="chip" data-bg="">Nebula</span><span class="chip" data-bg="aurora">Aurora</span><span class="chip" data-bg="flat">Solid</span></div>
+<div class="card"><h2>Layout</h2><span class="chip" data-lay="">Comfortable</span><span class="chip" data-lay="compact">Compact</span></div>
+</div>
+<div class="spanel" data-panel="clock">
 <div class="card" style="margin-bottom:14px"><h2>Clock style</h2><div id="cstyle"><button class="chip" data-cs="classic">Classic</button><button class="chip" data-cs="digital">Digital</button><button class="chip" data-cs="neon">Neon</button><button class="chip" data-cs="elegant">Elegant</button><button class="chip" data-cs="analog">Analog</button></div>
 <h2 style="margin-top:12px">Time format</h2><div id="cfmt"><button class="chip" data-h="0">12-hour</button><button class="chip" data-h="1">24-hour (military)</button></div></div>
-<div class="card"><h2>Layout</h2><span class="chip" data-lay="">Comfortable</span><span class="chip" data-lay="compact">Compact</span></div></section>
+</div>
+<div class="spanel" data-panel="language">
+<div class="card" style="margin-bottom:14px"><h2>Language</h2><select id="lang" aria-label="Language"></select></div>
+</div></section>
 
 </main>
 <div id="lb"><img id="lbi" alt=""><div id="lbc" class="sub" style="margin:0"></div><div class="row"><button class="btn ghost" id="lbp">‹</button><button class="btn ghost" id="lbx">Close</button><button class="btn ghost" id="lbn">›</button></div></div>
@@ -243,6 +254,9 @@ notes saved|notas guardadas|gespeicherte Notizen|notes enregistrées|notas salva
 Shortcuts|Accesos directos|Schnellzugriff|Raccourcis|Atalhos|Быстрый доступ|اختصارات|快捷方式|ショートカット|바로가기
 Write a note|Escribir una nota|Notiz schreiben|Écrire une note|Escrever uma nota|Написать заметку|اكتب ملاحظة|写笔记|ノートを書く|노트 쓰기
 Listen|Escuchar|Anhören|Écouter|Ouvir|Слушать|استمع|听音乐|聴く|듣기
+Settings|Ajustes|Einstellungen|Réglages|Configurações|Настройки|الإعدادات|设置|設定|설정
+Appearance|Apariencia|Darstellung|Apparence|Aparência|Оформление|المظهر|外观|外観|화면
+Clock|Reloj|Uhr|Horloge|Relógio|Часы|الساعة|时钟|時計|시계
 Account|Cuenta|Konto|Compte|Conta|Аккаунт|الحساب|账户|アカウント|계정
 Sign-in is not set up yet.|El inicio de sesión aún no está configurado.|Die Anmeldung ist noch nicht eingerichtet.|La connexion n’est pas encore configurée.|O login ainda não foi configurado.|Вход ещё не настроен.|لم يتم إعداد تسجيل الدخول بعد.|尚未设置登录。|ログインはまだ設定されていません。|로그인이 아직 설정되지 않았습니다.
 Sign in to see your notes, calendar and music on any device.|Inicia sesión para ver tus notas, calendario y música en cualquier dispositivo.|Melde dich an, um Notizen, Kalender und Musik auf jedem Gerät zu sehen.|Connectez-vous pour retrouver vos notes, votre calendrier et votre musique partout.|Entre para ver suas notas, calendário e músicas em qualquer aparelho.|Войдите, чтобы видеть заметки, календарь и музыку на любом устройстве.|سجّل الدخول لرؤية ملاحظاتك وتقويمك وموسيقاك على أي جهاز.|登录后可在任何设备上查看笔记、日历和音乐。|ログインすると、どの端末でもノート、カレンダー、音楽を使えます。|로그인하면 어느 기기에서나 노트, 캘린더, 음악을 볼 수 있어요.
@@ -263,7 +277,7 @@ Played|Reproducido:|Abgespielt:|Écouté :|Tocou:|Проиграно:|تم تش�
 Added songs to music|Canciones añadidas|Songs hinzugefügt|Chansons ajoutées|Músicas adicionadas|Песни добавлены|تمت إضافة أغانٍ|已添加歌曲|曲を追加しました|노래를 추가함
 Added images to gallery|Imágenes añadidas|Bilder hinzugefügt|Images ajoutées|Imagens adicionadas|Изображения добавлены|تمت إضافة صور|已添加图片|画像を追加しました|이미지를 추가함
 Saved a drawing to Gallery|Dibujo guardado en la galería|Zeichnung in der Galerie gespeichert|Dessin ajouté à la galerie|Desenho salvo na galeria|Рисунок сохранён в галерею|تم حفظ رسمة في المعرض|绘画已存入图库|絵をギャラリーに保存|그림을 갤러리에 저장함
-Write, edit, tag and link your notes. Type [[Note title]] inside a note to link it to another note. Sign in on Home to sync them across devices.|Escribe, edita, etiqueta y enlaza notas. Escribe [[Título]] dentro de una nota para enlazarla con otra. Inicia sesión en Inicio para sincronizarlas.|Schreibe, bearbeite, tagge und verlinke Notizen. Mit [[Titel]] verlinkst du eine andere Notiz. Melde dich auf der Startseite an, um sie zu synchronisieren.|Écrivez, modifiez, étiquetez et reliez vos notes. Tapez [[Titre]] dans une note pour la lier à une autre. Connectez-vous sur Accueil pour les synchroniser.|Escreva, edite, marque e conecte notas. Digite [[Título]] numa nota para ligá-la a outra. Entre no Início para sincronizar.|Пишите, редактируйте, отмечайте тегами и связывайте заметки. Введите [[Название]], чтобы сослаться на другую. Войдите на главной для синхронизации.|اكتب ملاحظاتك وعدّلها وصنّفها واربطها. اكتب [[العنوان]] داخل ملاحظة لربطها بأخرى. سجّل الدخول من الرئيسية لمزامنتها.|编写、编辑、标记并链接笔记。在笔记中输入 [[标题]] 即可链接另一条笔记。在主页登录可跨设备同步。|ノートの作成・編集・タグ付け・リンクができます。[[タイトル]] と入力すると別のノートにリンクします。ホームでログインすると同期できます。|노트를 쓰고 고치고 태그와 링크를 달아 보세요. [[제목]]을 입력하면 다른 노트와 연결됩니다. 홈에서 로그인하면 동기화됩니다.
+Write, edit, tag and link your notes. Type [[Note title]] inside a note to link it to another note. Sign in under Settings to sync them across devices.|Escribe, edita, etiqueta y enlaza notas. Escribe [[Título]] dentro de una nota para enlazarla con otra. Inicia sesión en Ajustes para sincronizarlas.|Schreibe, bearbeite, tagge und verlinke Notizen. Mit [[Titel]] verlinkst du eine andere Notiz. Melde dich in den Einstellungen an, um sie zu synchronisieren.|Écrivez, modifiez, étiquetez et reliez vos notes. Tapez [[Titre]] dans une note pour la lier à une autre. Connectez-vous dans les Réglages pour les synchroniser.|Escreva, edite, marque e conecte notas. Digite [[Título]] numa nota para ligá-la a outra. Entre em Configurações para sincronizá-las.|Пишите, редактируйте, отмечайте тегами и связывайте заметки. Введите [[Название]], чтобы сослаться на другую. Войдите в Настройках для синхронизации.|اكتب ملاحظاتك وعدّلها وصنّفها واربطها. اكتب [[العنوان]] داخل ملاحظة لربطها بأخرى. سجّل الدخول من الإعدادات لمزامنتها.|编写、编辑、标记并链接笔记。在笔记中输入 [[标题]] 即可链接另一条笔记。在“设置”中登录即可同步。|ノートの作成・編集・タグ付け・リンクができます。[[タイトル]] と入力すると別のノートにリンクします。「設定」でログインすると同期されます。|노트를 쓰고 고치고 태그와 링크를 달아 보세요. [[제목]]을 입력하면 다른 노트와 연결됩니다. 설정에서 로그인하면 동기화됩니다.
 Title|Título|Titel|Titre|Título|Название|العنوان|标题|タイトル|제목
 Write something… use [[Title]] to link notes|Escribe algo… usa [[Título]] para enlazar|Schreib etwas… [[Titel]] verlinkt Notizen|Écrivez… [[Titre]] pour lier des notes|Escreva algo… use [[Título]] para ligar notas|Напишите что-нибудь… [[Название]] — ссылка|اكتب شيئًا… استخدم [[العنوان]] للربط|写点什么… 用 [[标题]] 链接笔记|何か書く… [[タイトル]] でリンク|내용 입력… [[제목]]으로 연결
 Tags, comma separated|Etiquetas, separadas por comas|Tags, mit Komma getrennt|Étiquettes, séparées par des virgules|Marcadores, separados por vírgulas|Теги через запятую|وسوم مفصولة بفواصل|标签，用逗号分隔|タグ（カンマ区切り）|태그 (쉼표로 구분)
@@ -417,8 +431,11 @@ function startTranslating(){
   walk(document.body);
   new MutationObserver(list=>list.forEach(r=>r.type==='characterData'?text(r.target):r.addedNodes.forEach(walk))).observe(document.body,{subtree:true,childList:true,characterData:true});
 }
-const tabs=[['home','⌂','Home'],['work','✎','Notes'],['calendar','▦','Calendar'],['music','♫','Music'],['art','❀','Art'],['models','◆','Models'],['gallery','▣','Gallery'],['foundx','✦','Found-X'],['ai','✧','NULL'],['themes','◐','Style']];
-$('#nav').innerHTML='<div class="logo">∞</div>'+tabs.map(t=>`<button data-t="${t[0]}" title="${t[2]}">${t[1]}<small>${t[2]}</small></button>`).join('');
+const tabs=[['home','⌂','Home'],['work','✎','Notes'],['calendar','▦','Calendar'],['music','♫','Music'],['art','❀','Art'],['models','◆','Models'],['gallery','▣','Gallery'],['foundx','✦','Found-X'],['ai','✧','NULL'],['settings','⚙','Settings']];
+const tabBtn=t=>`<button data-t="${t[0]}" title="${t[2]}">${t[1]}<small>${t[2]}</small></button>`;
+$('#nav').innerHTML='<div class="logo">∞</div><div id="navlist">'+tabs.slice(0,-1).map(tabBtn).join('')+'</div>'+tabBtn(tabs[tabs.length-1]);
+function section(id){$$('#stabs .chip').forEach(c=>c.classList.toggle('on',c.dataset.sec===id));$$('.spanel').forEach(p=>p.classList.toggle('on',p.dataset.panel===id))}
+$('#stabs').onclick=e=>{if(e.target.dataset.sec)section(e.target.dataset.sec)};
 try{localStorage.removeItem('inf_recent')}catch(e){}
 function log(){renderHome()}
 function go(id){$$('section').forEach(s=>s.classList.toggle('on',s.id===id));$$('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===id))}
@@ -540,14 +557,14 @@ $('#pp').onclick=()=>{if(!songs.length){$('#np').textContent='Add a song first';
 if(!ld('nobuiltin',0)){liked=[];played=[];sv('liked',liked);sv('played',played);sv('nobuiltin',1)}
 loadF();
 // Site-wide search
-const pgs=[['home','Home','dashboard clock shortcuts'],['work','Notes','workspace notes ideas write'],['music','Music','songs player playlist audio upload'],['gallery','Gallery','images photos pictures wallpapers upload'],['foundx','Foundation-X','game vr quest raptorvr survival exploration island'],['models','Models','3d model design build shapes obj unity'],['art','Art','draw drawing paint sketch brush canvas'],['calendar','Calendar','schedule plans events dates birthday month'],['themes','Style','customization theme color background layout'],['ai','NULL','ai assistant chat ask brainstorm help claude']];
+const pgs=[['home','Home','dashboard clock shortcuts'],['work','Notes','workspace notes ideas write'],['music','Music','songs player playlist audio upload'],['gallery','Gallery','images photos pictures wallpapers upload'],['foundx','Foundation-X','game vr quest raptorvr survival exploration island'],['models','Models','3d model design build shapes obj unity'],['art','Art','draw drawing paint sketch brush canvas'],['calendar','Calendar','schedule plans events dates birthday month'],['settings','Settings','account sign in login style customization theme color background layout clock language'],['ai','NULL','ai assistant chat ask brainstorm help claude']];
 const gq=$('#gsq'),gr=$('#gres');let gout=[];
 function gsearch(){const q=gq.value.trim().toLowerCase();if(!q){gr.style.display='none';return}const out=[];
 pgs.forEach(p=>{if((p[1]+' '+T(p[1])+' '+p[2]).toLowerCase().includes(q))out.push({k:'Page',t:p[1],s:'Open this page',f:()=>go(p[0])})});
 notes.forEach(n=>{if((n.t+' '+n.b+' '+n.tags.join(' ')).toLowerCase().includes(q)){const i=n.b.toLowerCase().indexOf(q);out.push({k:'Note',t:n.t,s:i>=0?n.b.slice(Math.max(0,i-20),i+60).replace(/\s+/g,' '):n.tags.map(t=>'#'+t).join(' '),f:()=>{nq='';ntag='';$('#nsearch').value='';nfocus=n.id;go('work');renderN()}})}});
 songs.forEach((s,i)=>{if((s[0]+' '+s[1]).toLowerCase().includes(q))out.push({k:'Song',t:s[0],s:'Tap to play',f:()=>{go('music');play(i)}})});
-['Purple','Pink','Green','Orange','Red','Blue','Teal','Gold','Lime','Magenta','Sunset','Silver'].forEach((n,i)=>{if(('accent color theme '+n).toLowerCase().includes(q))out.push({k:'Setting',t:n+' accent',s:'Apply this color',f:()=>{th.a=i;sv('theme',th);applyT();go('themes')}})});
-[['Nebula',''],['Aurora','aurora'],['Solid','flat']].forEach(b=>{if(('background '+b[0]).toLowerCase().includes(q))out.push({k:'Setting',t:b[0]+' background',s:'Apply this background',f:()=>{th.bg=b[1];sv('theme',th);applyT();go('themes')}})});
+['Purple','Pink','Green','Orange','Red','Blue','Teal','Gold','Lime','Magenta','Sunset','Silver'].forEach((n,i)=>{if(('accent color theme '+n).toLowerCase().includes(q))out.push({k:'Setting',t:n+' accent',s:'Apply this color',f:()=>{th.a=i;sv('theme',th);applyT();section('appearance');go('settings')}})});
+[['Nebula',''],['Aurora','aurora'],['Solid','flat']].forEach(b=>{if(('background '+b[0]).toLowerCase().includes(q))out.push({k:'Setting',t:b[0]+' background',s:'Apply this background',f:()=>{th.bg=b[1];sv('theme',th);applyT();section('appearance');go('settings')}})});
 gal.forEach((g,i)=>{if(g.name.toLowerCase().includes(q))out.push({k:'Image',t:g.name,s:'Open in Gallery',f:()=>{go('gallery');gcur=i;showLb()}})});
 
 gout=out.slice(0,10);
@@ -1014,7 +1031,7 @@ $$('[data-np]').forEach(c=>c.onclick=()=>ask(c.dataset.np));
 // Language picker
 $('#lang').innerHTML=LANGS.map(l=>'<option value="'+l[0]+'">'+l[1]+'</option>').join('');
 $('#lang').value=LANG;
-$('#lang').onchange=e=>{sv('lang',e.target.value);try{sessionStorage.setItem('inf_back','themes')}catch(x){}location.reload()};
+$('#lang').onchange=e=>{sv('lang',e.target.value);try{sessionStorage.setItem('inf_back','settings')}catch(x){}location.reload()};
 document.documentElement.lang=LANG;document.documentElement.dir=LANG==='ar'?'rtl':'ltr';
 try{const back=sessionStorage.getItem('inf_back');if(back){sessionStorage.removeItem('inf_back');go(back)}}catch(x){}
 startTranslating();
