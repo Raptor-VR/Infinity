@@ -118,6 +118,17 @@ nav button small{max-width:50px;overflow:hidden;white-space:nowrap;text-overflow
 nav{overflow:hidden}nav button,.logo{flex:none}
 #navlist{flex:1;min-height:0;overflow-y:auto;scrollbar-width:none;display:flex;flex-direction:column;align-items:center;gap:6px;width:100%}
 #stabs{margin-bottom:8px}.spanel{display:none}.spanel.on{display:block}.spanel>.card{margin-bottom:14px}
+#hmini{margin-top:16px;max-width:360px}.hmbar{display:flex;align-items:center;gap:4px;margin-bottom:10px;direction:ltr}.hmbar b{flex:1;text-align:center;font-size:14px}
+.hmbar button{width:30px;height:30px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--text);cursor:pointer;font-size:16px}
+#hmgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;text-align:center;font-size:12px}
+#hmgrid button{height:32px;border:1px solid transparent;border-radius:9px;background:none;color:var(--text);cursor:pointer;font:inherit;position:relative;padding:0}
+#hmgrid button.today{border-color:var(--a3)}#hmgrid button.on{background:color-mix(in srgb,var(--a1) 35%,transparent)}
+#hmgrid i{position:absolute;left:50%;bottom:3px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%}
+/* Home calendar sits to the right on wide screens */
+@media(min-width:1100px){main:has(#home.on){max-width:none}
+#home.on{display:grid;grid-template-columns:minmax(0,1176px) 320px;grid-template-rows:auto auto 1fr;column-gap:clamp(20px,5vw,100px);align-items:start}
+#home>.hero,#home>.bento{grid-column:1}#home>#hmini{grid-column:2;grid-row:1/span 3;margin-top:0;width:100%}}
+@media(min-width:1600px){#home>#hmini{margin-top:160px}}
 </style>
 </head>
 <body>
@@ -131,6 +142,8 @@ nav{overflow:hidden}nav button,.logo{flex:none}
 <div class="card"><h2>Workspace</h2><div class="big" id="ncount">0</div><div class="sub" style="margin:0">notes saved</div></div>
 <div class="card"><h2>Shortcuts</h2><div style="display:flex;flex-wrap:wrap" id="short"></div></div>
 </div>
+<div class="card" id="hmini"><div class="hmbar"><button data-hm="-12" aria-label="Previous year">«</button><button data-hm="-1" aria-label="Previous month">‹</button><b id="hmmonth"></b><button data-hm="1" aria-label="Next month">›</button><button data-hm="12" aria-label="Next year">»</button></div>
+<div id="hmgrid"></div><ul id="hmlist"></ul><button class="chip" data-hm="0" style="margin:10px 0 0">Today</button></div>
 </section>
 
 <section id="work"><h1>Workspace</h1><p class="sub">Write, edit, tag and link your notes. Type [[Note title]] inside a note to link it to another note. Sign in under Settings to sync them across devices.</p>
@@ -424,7 +437,7 @@ function T(text){
   return out===undefined?text:pre+out+post}
 function startTranslating(){
   if(LANG==='en')return;
-  const mine='#notes .card>.row b,#notes .card>p,#notes .tag,#ntags,#nlink option:not([value=""]),#tracks b,#gal .cap,#lang,#cgrid small,#cdaylist b,#csoon b,.cal-text,script,style';
+  const mine='#notes .card>.row b,#notes .card>p,#notes .tag,#ntags,#nlink option:not([value=""]),#tracks b,#gal .cap,#lang,#cgrid small,#cdaylist b,#csoon b,.cal-text,#hmlist b,script,style';
   const text=n=>{if(!n.parentElement||n.parentElement.closest(mine))return;const v=T(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v};
   const attrs=el=>['placeholder','title','aria-label'].forEach(a=>{const v=el.getAttribute(a);if(v){const t=T(v);if(t!==v)el.setAttribute(a,t)}});
   const walk=n=>{if(n.nodeType===3)return text(n);if(n.nodeType!==1)return;attrs(n);n.childNodes.forEach(walk)};
@@ -882,7 +895,23 @@ const clock=t=>{if(!t)return'';const[h,m]=t.split(':');return new Date(2000,0,1,
 const row=(e,day)=>'<li class="item"><span style="border-inline-start:4px solid '+COLORS[e.type]+';padding-inline-start:10px"><b>'+esc(e.title)+'</b><br><span class="sub" style="margin:0">'+
   esc(parse(day).toLocaleDateString(LOC,{weekday:'short',month:'short',day:'numeric',year:'numeric'}))+(e.time?' · '+esc(clock(e.time)):'')+' · <span>'+NAMES[e.type]+'</span></span>'+
   (e.details?'<br><span class="sub cal-text" style="margin:0;white-space:pre-wrap">'+esc(e.details)+'</span>':'')+'</span><span style="white-space:nowrap"><button class="x" data-edit="'+e.id+'" title="Edit">✎</button><button class="x" data-del="'+e.id+'" title="Delete">✕</button></span></li>';
+let mini=new Date(),miniDay=null;
+function drawMini(){
+  const y=mini.getFullYear(),m=mini.getMonth(),today=key(new Date());
+  $('#hmmonth').textContent=mini.toLocaleDateString(LOC,{month:'long',year:'numeric'});
+  let html='';for(let i=0;i<7;i++)html+='<div class="chead">'+esc(new Date(2023,0,1+i).toLocaleDateString(LOC,{weekday:'narrow'}))+'</div>';
+  for(let i=0;i<new Date(y,m,1).getDay();i++)html+='<div></div>';
+  for(let d=1;d<=new Date(y,m+1,0).getDate();d++){const day=key(new Date(y,m,d)),list=on(day);
+    html+='<button class="'+(day===today?'today ':'')+(day===miniDay?'on':'')+'" data-md="'+day+'">'+d+(list.length?'<i style="background:'+COLORS[list[0].type]+'"></i>':'')+'</button>'}
+  $('#hmgrid').innerHTML=html;
+  $('#hmlist').innerHTML=!miniDay?'':on(miniDay).map(e=>'<li class="item"><b>'+esc(e.title)+'</b><span>'+esc(clock(e.time))+'</span></li>').join('')||'<p class="sub" style="margin:10px 0 0">Nothing planned.</p>';
+}
+$('#hmini').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.md)miniDay=miniDay===b.dataset.md?null:b.dataset.md;
+  else{const n=+b.dataset.hm;mini=n?new Date(mini.getFullYear(),mini.getMonth()+n,1):new Date();miniDay=null}
+  drawMini()};
 function draw(){
+  drawMini();
   const y=month.getFullYear(),m=month.getMonth(),today=key(new Date());
   $('#cmonth').textContent=month.toLocaleDateString(LOC,{month:'long',year:'numeric'});
   let html='';for(let i=0;i<7;i++)html+='<div class="chead">'+esc(new Date(2023,0,1+i).toLocaleDateString(LOC,{weekday:'short'}))+'</div>';
@@ -937,6 +966,7 @@ $('#cform').onsubmit=e=>{e.preventDefault();
   picked=a.date;month=parse(picked);reset();draw()};
 reset();draw();
 document.querySelector('nav [data-t=calendar]').addEventListener('click',draw);
+document.querySelector('nav [data-t=home]').addEventListener('click',drawMini);
 return{add,edit,remove,find,restore,list,all:()=>events,replace:v=>{events=v;sv('events',events);draw()},today:()=>key(new Date())}
 })();
 
